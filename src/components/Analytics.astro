@@ -26,6 +26,9 @@ try { if (localStorage.getItem('px-consent') === 'granted') gtag('consent', 'upd
 {mode === 'ga4' && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>}
 {mode === 'ga4' && <script is:inline set:html={`gtag('js', new Date()); gtag('config', '${ga4Id}', { anonymize_ip: true });`} />}
 
+<!-- Cloudflare Web Analytics: cookieless, no personal data, so it needs no consent. -->
+<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4de299bf427a48c98beea33ea0d0961c"}'></script>
+
 <script is:inline>
   // ---- Attribution: first touch of the session, kept for the RFQ forms --------------
   (function () {

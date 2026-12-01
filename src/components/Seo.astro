@@ -19,6 +19,9 @@ const ogLocale = locales[localeFromPath(Astro.url.pathname)].ogLocale;
 ---
 
 <title>{fullTitle}</title>
+<!-- Search engine ownership verification (Google is verified by DNS TXT record) -->
+<meta name="msvalidate.01" content="657C10A5985C3C5DE4F81FAC3F58CF81" />
+<meta name="yandex-verification" content="999b785ed7b561b7" />
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
 {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
