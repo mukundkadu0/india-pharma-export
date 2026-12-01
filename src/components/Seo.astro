@@ -22,6 +22,8 @@ const TITLE_MAX = 60;
 function snippetTitle(t: string): string {
   // Drop trailing " | ..." segments (brand, HS code) until it fits; Google shows
   // the site name separately, so the brand is only appended when there is room.
+  // A title that leads with the brand (the homepage) is kept as written.
+  if (t.startsWith('PharmaXports | ')) return t;
   const parts = t.split(' | ').filter((p) => p !== 'PharmaXports');
   while (parts.length > 1 && parts.join(' | ').length > TITLE_MAX) parts.pop();
   let core = parts.join(' | ');
