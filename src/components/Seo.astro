@@ -13,16 +13,44 @@ const { title, description, noindex = false, ogType = 'website', image } = Astro
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title.includes('PharmaXports') ? title : `${title} | PharmaXports`;
+
+// Search results show about 60 characters of a title and 155-160 of a description,
+// and cut the rest mid-word. <title> and meta description are fitted to that;
+// Open Graph and Twitter keep the full text for link previews.
+const BRAND = ' | PharmaXports';
+const TITLE_MAX = 60;
+function snippetTitle(t: string): string {
+  // Drop trailing " | ..." segments (brand, HS code) until it fits; Google shows
+  // the site name separately, so the brand is only appended when there is room.
+  const parts = t.split(' | ').filter((p) => p !== 'PharmaXports');
+  while (parts.length > 1 && parts.join(' | ').length > TITLE_MAX) parts.pop();
+  let core = parts.join(' | ');
+  // A long "Name — qualifier" title keeps the name and drops the qualifier.
+  if (core.length > TITLE_MAX && core.includes(' — ')) core = core.split(' — ')[0];
+  if (core.includes('PharmaXports')) return core;
+  return core.length + BRAND.length <= TITLE_MAX ? core + BRAND : core;
+}
+const DESC_MAX = 160;
+function snippetDescription(d: string): string {
+  if (d.length <= DESC_MAX) return d;
+  const cut = d.slice(0, DESC_MAX);
+  // Prefer ending on a full sentence; otherwise end on a word with an ellipsis.
+  const sentenceEnd = cut.lastIndexOf('. ');
+  if (sentenceEnd >= 100) return cut.slice(0, sentenceEnd + 1);
+  return cut.slice(0, cut.lastIndexOf(' ', DESC_MAX - 1)).replace(/[,;:\s-]+$/, '') + '…';
+}
+const pageTitle = snippetTitle(fullTitle);
+const metaDescription = snippetDescription(description);
 const ogImage = image ?? '/og-default.png';
 const alternates = hreflangEntries(Astro.url.pathname, Astro.site!);
 const ogLocale = locales[localeFromPath(Astro.url.pathname)].ogLocale;
 ---
 
-<title>{fullTitle}</title>
+<title>{pageTitle}</title>
 <!-- Search engine ownership verification (Google is verified by DNS TXT record) -->
 <meta name="msvalidate.01" content="657C10A5985C3C5DE4F81FAC3F58CF81" />
 <meta name="yandex-verification" content="999b785ed7b561b7" />
-<meta name="description" content={description} />
+<meta name="description" content={metaDescription} />
 <link rel="canonical" href={canonicalURL} />
 {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 {noindex && <meta name="robots" content="noindex, follow" />}

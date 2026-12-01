@@ -26,9 +26,24 @@ const pageLocale = localeFromPath(Astro.url.pathname);
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
   name: site.legalName,
   url: site.url,
+  // Square mark (180x180): Google shows the organisation logo in a square frame.
+  logo: `${site.url}/apple-touch-icon.png`,
   slogan: site.tagline,
+  ...(site.phone || site.email
+    ? {
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          ...(site.phone ? { telephone: site.phone.replace(/\s+/g, '-') } : {}),
+          ...(site.email ? { email: site.email } : {}),
+          areaServed: 'Worldwide',
+          availableLanguage: ['English'],
+        },
+      }
+    : {}),
   description:
     'PharmaXports is a B2B pharmaceutical sourcing and export platform connecting international importers, distributors, wholesalers and institutional buyers with WHO-GMP certified manufacturing partners in India.',
   ...(site.email ? { email: site.email } : {}),

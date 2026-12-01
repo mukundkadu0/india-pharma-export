@@ -120,13 +120,22 @@ const allClasses = (await getCollection('classes')).map((c) => c.data);
     .filter(Boolean)
     .slice(0, 4);
 
+  // schema.org Drug, not Product: Google requires a price, review or rating on
+  // Product markup, and this is a price-on-request B2B catalogue. Every field
+  // below comes straight from the catalogue entry.
   const productJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'Drug',
     name: product.name,
+    url: new URL(`/products/${product.id}/`, Astro.site).toString(),
     description: product.description,
-    sku: product.id,
-    category: category?.name,
+    identifier: product.id,
+    nonProprietaryName: product.genericName,
+    dosageForm: product.dosageForm,
+    availableStrength: { '@type': 'DrugStrength', name: product.strength },
+    prescriptionStatus: product.prescriptionStatus === 'otc' ? 'https://schema.org/OTC' : 'https://schema.org/PrescriptionOnly',
+    ...(productClass ? { drugClass: { '@type': 'DrugClass', name: productClass.name } } : {}),
+    ...(product.manufacturer ? { manufacturer: { '@type': 'Organization', name: product.manufacturer } } : {}),
   };
   const faqJsonLd = product.faqs?.length
     ? {

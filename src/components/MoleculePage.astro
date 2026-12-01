@@ -35,8 +35,18 @@ const psKey = molecule.buyDirect ? 'otc' : classData.prescriptionStatus;
 const ps = prescriptionStatusMeta[psKey];
 const isRx = psKey !== 'otc';
 
-const shortClass = classData.name.split(/[,&—]/)[0].trim();
-const title = `${molecule.name} (${shortClass}) - Export from India | HS ${classData.hsCode}`;
+const firstClassPart = classData.name.split(/[,&—]/)[0].trim();
+// "Active Pharmaceutical Ingredients (APIs)" -> "APIs": prefer the abbreviation.
+const shortClass = firstClassPart.match(/\(([^()]+)\)\s*$/)?.[1] ?? firstClassPart;
+// Search results show ~60 characters, so use the most descriptive wording that fits.
+// The HS code segment is dropped from <title> by <Seo /> when space runs out.
+const titleCore =
+  [
+    `${molecule.name} (${shortClass}) - Export from India`,
+    `${molecule.name} - Export from India`,
+    `${molecule.name} (${shortClass})`,
+  ].find((t) => t.length <= 60) ?? molecule.name;
+const title = `${titleCore} | HS ${classData.hsCode}`;
 const description = `${molecule.name} (${classData.name}), HS ${classData.hsCode}. B2B sourcing from Indian manufacturing partners for ${classData.markets.slice(0, 4).join(', ')}. Request a bulk quotation; destination registration and licensing apply.`;
 
 // Other things on the site that genuinely relate to this molecule's class (no invented relationships).
@@ -45,15 +55,19 @@ const allClasses = (await getCollection('classes')).map((c) => c.data);
 const classProducts = allProducts.filter((p) => p.therapeuticClass === classData.id).slice(0, 3);
 const relatedClasses = allClasses.filter((c) => c.categoryGroup === classData.categoryGroup && c.id !== classData.id).slice(0, 6);
 
+// schema.org Drug, not Product: Google requires a price, review or rating on Product
+// markup (none exist for a price-on-request index), and PharmaXports is not the brand
+// of these molecules.
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
+  '@type': 'Drug',
   name: molecule.name,
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
   description: `${molecule.name} - ${classData.summary}`,
-  sku: molecule.id,
-  category: category?.name,
+  identifier: molecule.id,
   image: new URL(`/images/molecules/${molecule.id}.webp`, Astro.site).toString(),
-  brand: { '@type': 'Brand', name: 'PharmaXports' },
+  prescriptionStatus: isRx ? 'https://schema.org/PrescriptionOnly' : 'https://schema.org/OTC',
+  drugClass: { '@type': 'DrugClass', name: classData.name },
 };
 
 // Answer-first Q&A: short, self-contained, and built only from catalogue data
