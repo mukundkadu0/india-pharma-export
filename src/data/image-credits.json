@@ -376,5 +376,13 @@
   "author": "Medicuspetrus",
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Glassware.JPG"
+ },
+ {
+  "key": "hero",
+  "src": "/images/hero-lab.webp",
+  "title": "Red and Blue Mixing Beakers.jpg",
+  "author": "FauxNeme",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Red_and_Blue_Mixing_Beakers.jpg"
  }
 ]

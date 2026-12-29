@@ -2,11 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Badge from '../../components/Badge.astro';
 import Icon from '../../components/Icon.astro';
-import Accordion from '../../components/Accordion.astro';
 import CTASection from '../../components/CTASection.astro';
-import MarketAuthorities from '../../components/MarketAuthorities.astro';
+import { categoryGroups } from '../../data/taxonomy';
 
 export async function getStaticPaths() {
   const markets = await getCollection('markets');
@@ -16,27 +14,28 @@ export async function getStaticPaths() {
 const { market } = Astro.props;
 const allMarkets = (await getCollection('markets')).map((m) => m.data);
 
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: market.faqs.map((f: { q: string; a: string }) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+const quoteDetails = [
+  'Product name or catalogue code',
+  'CAS number and grade, where relevant',
+  'Pack size and quantity',
+  'Destination country',
+  'Documents you need',
+];
+
+const documents = [
+  'Certificate of Analysis (COA)',
+  'Safety Data Sheet (SDS/MSDS), for chemicals',
+  'Manufacturer licences',
+];
 ---
 
 <BaseLayout title={market.seoTitle} description={market.seoDescription}>
-  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
-
   <div class="container-page pt-6">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Markets', href: '/markets/' }, { label: market.name }]} />
   </div>
 
   <section class="container-page pt-6 pb-10">
-    <Badge label={market.tierLabel} className="bg-slate-500/10 text-slate-600 border-slate-400/30 normal-case" size="md" />
-    <h1 class="font-display text-3xl sm:text-4xl text-[color:var(--color-navy)] max-w-2xl mt-4">Pharma Export to {market.name} from India</h1>
+    <h1 class="font-display text-3xl sm:text-4xl text-[color:var(--color-navy)] max-w-2xl">{market.name}: Lab Supplies from India</h1>
     <p class="mt-3 text-slate-600 max-w-2xl">{market.overview}</p>
     <div class="mt-5">
       <p class="text-sm font-semibold text-[color:var(--color-navy)]">Countries in this region <span class="font-normal text-slate-500">(select one to start a quote)</span></p>
@@ -51,74 +50,40 @@ const faqJsonLd = {
   <section class="container-page pb-14">
     <div class="max-w-3xl border-b border-slate-200">
 <details class="drop" open>
-<summary>What sells here</summary>
+<summary>What you can source</summary>
 <div>
 <div class="flex flex-wrap gap-2">
-          {market.whatSells.map((s: string) => <span class="text-xs px-3 py-1.5 rounded-full bg-[color:var(--color-blue-light)] text-[color:var(--color-navy)]">{s}</span>)}
+          {categoryGroups.map((c) => <a href={`/products/${c.id}/`} class="text-xs px-3 py-1.5 rounded-full bg-[color:var(--color-blue-light)] text-[color:var(--color-navy)] hover:underline">{c.name}</a>)}
         </div>
 </div>
 </details>
 <details class="drop">
-<summary>How registration works</summary>
-<div>
-<div class="grid sm:grid-cols-2 gap-4 text-sm">
-          <div class="rounded-xl border border-slate-200 p-4"><p class="text-slate-500 text-xs mb-1">Pathway</p><p class="text-slate-700">{market.pathway}</p></div>
-          <div class="rounded-xl border border-slate-200 p-4"><p class="text-slate-500 text-xs mb-1">Plant Requirement</p><p class="text-slate-700">{market.plantRequirement}</p></div>
-          <div class="rounded-xl border border-slate-200 p-4"><p class="text-slate-500 text-xs mb-1">Timeline</p><p class="text-slate-700">{market.timeline}</p></div>
-          <div class="rounded-xl border border-slate-200 p-4"><p class="text-slate-500 text-xs mb-1">Barrier to Entry</p><p class="text-slate-700">{market.barrierToEntry}</p></div>
-        </div>
-</div>
-</details>
-<details class="drop">
-<summary>Things to check</summary>
+<summary>What to send for a quote</summary>
 <div>
 <ul class="space-y-2">
-          {market.regulatoryConsiderations.map((r: string) => (
+          {quoteDetails.map((q) => (
             <li class="flex items-start gap-2 text-sm text-slate-600">
-              <Icon name="check-circle" class="w-4.5 h-4.5 text-[color:var(--color-success)] mt-0.5 shrink-0" /> <span>{r}</span>
+              <Icon name="check-circle" class="w-4.5 h-4.5 text-[color:var(--color-success)] mt-0.5 shrink-0" /> <span>{q}</span>
             </li>
           ))}
         </ul>
 </div>
 </details>
 <details class="drop">
-<summary>Documents</summary>
+<summary>Documents on request</summary>
 <div>
 <ul class="grid sm:grid-cols-2 gap-2">
-          {market.documents.map((d: string) => (
+          {documents.map((d) => (
             <li class="flex items-center gap-2 text-sm text-slate-600 rounded-lg bg-slate-50 px-3 py-2">
               <Icon name="document" class="w-4 h-4 text-slate-500 shrink-0" /> {d}
             </li>
           ))}
         </ul>
-</div>
-</details>
-<details class="drop">
-<summary>Official regulators</summary>
-<div>
-<MarketAuthorities marketId={market.id} countries={market.countries} />
-</div>
-</details>
-<details class="drop">
-<summary>Market opportunity</summary>
-<div>
-<p class="text-slate-600 leading-relaxed">{market.opportunity}</p>
-</div>
-</details>
-<details class="drop">
-<summary>Questions</summary>
-<div>
-<Accordion items={market.faqs.map((f: { q: string; a: string }) => ({ question: f.q, answer: f.a }))} idPrefix={`market-${market.id}`} />
-</div>
-</details>
-<details class="drop">
-<summary>Typical buyers</summary>
-<div>
-<ul>{market.buyerTypes.map((b: string) => <li>{b}</li>)}</ul>
+        <p class="mt-3 text-sm text-slate-600">Requested from the manufacturer, per product, where available. See <a href="/compliance/" class="underline">Quality &amp; documents</a>.</p>
 </div>
 </details>
     </div>
-    <p class="mt-4 max-w-3xl text-sm text-slate-500">General guidance only. Requirements vary by product and destination, and registration is not guaranteed.</p>
+    <p class="mt-4 max-w-3xl text-sm text-slate-500">Diagnostics may be regulated as IVD devices, and some chemicals as hazardous or controlled. These need checks before export.</p>
     <a href={`/request-quote/?country=${encodeURIComponent(market.countries[0] ?? market.name)}`} class="btn btn-primary btn-lg mt-6">Get a quote for {market.name}</a>
     <nav aria-label="Other markets" class="mt-8">
       <ul class="flex flex-wrap gap-2">
@@ -131,7 +96,7 @@ const faqJsonLd = {
     heading={`Ready to Source for ${market.name}?`}
     primaryLabel="Get an Export Quote"
     primaryHref="/request-quote/"
-    secondaryLabel="View Compliance Framework"
+    secondaryLabel="Quality & Documents"
     secondaryHref="/compliance/"
   />
 </BaseLayout>

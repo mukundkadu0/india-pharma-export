@@ -1,270 +1,230 @@
 [
   {
-    "id": "pharma-export-market-compliance-guide-2026",
-    "title": "Pharma Export from India: A 2026 Market & Compliance Guide",
-    "category": "Pharma Export Guides",
-    "excerpt": "The scale of India's pharmaceutical export industry, the licence stack a compliant exporter operates under, and how destination market tiers determine what's realistic — in one reference.",
-    "featured": true,
-    "publishedDate": "2026-09-14",
+    "id": "lab-supplies-from-india-buyers-guide",
+    "title": "Buying Lab Supplies from India: A Short Guide",
+    "category": "Buying Guides",
+    "excerpt": "What we supply, how quoting works, and what to check before you order.",
+    "publishedDate": "2026-12-29",
     "body": [
       {
-        "paragraphs": [
-          "India is the world's third-largest drug producer by volume and supplies roughly a fifth of global generic medicine. In FY 2024–25, Indian pharmaceutical exports reached $30.4 billion, up 9.4% year-on-year, with formulations and biologicals accounting for 75.7% of that value across more than 200 destination countries. The scale is real — and so is the competition, which is why differentiation by category, corridor and documentation quality matters more than price alone."
-        ]
-      },
-      {
-        "heading": "The single fact that shapes every legitimate export business",
-        "paragraphs": [
-          "Direct-to-consumer export of prescription medicine is illegal into almost every market worth selling to. This isn't a grey area — regulators including the US FDA treat unsolicited commercial shipment of prescription drugs to consumers as drug importation without approval, and it has produced criminal convictions of India-based operators. The legal, scalable route is B2B: selling to licensed importers, wholesalers, hospital groups and government tenders who hold the import authorisation in their own country. That is the model this platform, and the wider $30 billion legitimate export industry, actually runs on."
-        ]
-      },
-      {
-        "heading": "The licence stack, in brief",
+        "heading": "What you can source",
         "list": [
-          "Company incorporation, PAN and current account",
-          "Importer-Exporter Code (IEC) from DGFT",
-          "Wholesale drug licence — Form 20B (general) and 21B (biologicals/injectables)",
-          "RCMC from Pharmexcil",
-          "AD Code registration and ICEGATE customs filing",
-          "COPP / WHO-GMP certificate (held by the manufacturing partner for a merchant exporter)",
-          "Export NOC from CDSCO, where the specific product category requires one",
-          "Destination-country product registration — the step that usually takes the longest"
+          "Lab chemicals: reagents, solvents, stains, indicators and fine chemicals",
+          "Dehydrated culture media",
+          "Diagnostics: rapid tests, serology, clinical chemistry reagents and testing kits",
+          "Labware: plasticware, glassware, tips, tubes and racks",
+          "Lab equipment: pipettes, dispensers, shakers, stirrers and electrophoresis",
+          "Medical consumables: masks, lancets, tourniquets and gynaecological items"
         ]
       },
       {
-        "heading": "Market tiers, not one global market",
+        "heading": "How it works",
         "paragraphs": [
-          "Destination regulators, not Indian ones, set the real timeline for any export relationship. Highly regulated markets (the US, EU, UK, Japan) require a USFDA- or EU-GMP-inspected facility and a multi-year dossier process for finished formulations. Semi-regulated markets (Brazil, Mexico, Russia, the Gulf states, South Africa) generally accept a WHO-GMP and COPP dossier alongside their own registration process, typically 12–36 months. Emerging markets across Africa, South-East Asia and parts of Latin America accept a lighter CTD dossier plus COPP, often in 4–18 months — the realistic starting corridor for a new export relationship. Nutraceuticals, AYUSH, cosmetics and Class A medical devices require no drug registration at all in most markets, making that the one category where genuine direct-to-consumer trade is legal worldwide."
+          "PharmaXports is a merchant exporter: we source from manufacturers and do not manufacture. No prices are shown online. Send your list and we reply with a quotation."
         ]
       },
       {
-        "heading": "What this means for buyers",
-        "paragraphs": [
-          "If you're a licensed importer, wholesaler or institutional buyer evaluating an Indian supply partner, the questions worth asking are: which manufacturing partner actually holds the WHO-GMP/COPP for the specific product, what documentation set travels with the consignment, and whether the export status of your specific product and destination has been checked against the current DGFT notification — not assumed from a general product listing. See our Compliance page for how we handle each of these."
+        "heading": "Check before ordering",
+        "list": [
+          "Specification, grade and pack size",
+          "Documents you need, such as COA or SDS, which are requested from the manufacturer where available",
+          "Your country's import rules for each product",
+          "Storage and transport needs",
+          "The Incoterm used in the quotation"
         ]
       }
     ],
+    "relatedGlossary": [
+      "merchant-exporter",
+      "rfq",
+      "coa",
+      "incoterms"
+    ],
+    "seoTitle": "Buying Lab Supplies from India: A Guide",
+    "seoDescription": "How to source lab chemicals, culture media, diagnostics, labware, equipment and consumables from India on quotation.",
+    "featured": true,
     "relatedMarkets": [
       "africa",
-      "southeast-asia"
+      "southeast-asia",
+      "middle-east"
+    ]
+  },
+  {
+    "id": "how-to-write-a-lab-supply-rfq",
+    "title": "How to Write a Lab Supply Enquiry",
+    "category": "Buying Guides",
+    "excerpt": "A clear list gets a more useful quotation with fewer follow-up questions.",
+    "publishedDate": "2026-12-29",
+    "body": [
+      {
+        "heading": "For each item",
+        "list": [
+          "Product name and catalogue code",
+          "Pack size and number of packs",
+          "Grade or specification",
+          "CAS number for chemicals",
+          "Acceptable alternatives, if any"
+        ]
+      },
+      {
+        "heading": "For the order",
+        "list": [
+          "Your organisation and type of business",
+          "Destination country and port or airport",
+          "Preferred Incoterm, such as FOB or CIF",
+          "Documents required",
+          "Required date or tender deadline"
+        ]
+      }
     ],
     "relatedGlossary": [
-      "copp",
-      "who-gmp",
-      "b2b",
-      "merchant-exporter"
+      "rfq",
+      "pack-size",
+      "cas-number",
+      "incoterms"
     ],
-    "seoTitle": "Pharma Export from India: 2026 Market & Compliance Guide",
-    "seoDescription": "A practical guide to India's pharmaceutical export industry: market scale, the licence stack, and how destination market tiers shape a realistic export strategy."
+    "seoTitle": "How to Write a Lab Supply RFQ",
+    "seoDescription": "A checklist of what to include in an enquiry for lab chemicals, media, labware and equipment."
+  },
+  {
+    "id": "choosing-reagent-grades",
+    "title": "Choosing a Chemical Grade: AR, LR or HPLC",
+    "category": "Buying Guides",
+    "excerpt": "Match the grade to the work, then compare the specification.",
+    "publishedDate": "2026-12-29",
+    "body": [
+      {
+        "heading": "The common grades",
+        "list": [
+          "AR (analytical reagent): for analytical work",
+          "LR (laboratory reagent): for general laboratory use",
+          "HPLC: for liquid chromatography"
+        ]
+      },
+      {
+        "heading": "What to check",
+        "paragraphs": [
+          "Grade names are not a single universal standard. Compare the manufacturer's specification with what your method requires: assay, impurity limits, and water content or UV data where relevant.",
+          "Use the CAS number to confirm the substance and form. Some chemicals are hazardous or controlled, so shipping and import checks are needed."
+        ]
+      }
+    ],
+    "relatedGlossary": [
+      "reagent-grade",
+      "cas-number",
+      "coa",
+      "sds"
+    ],
+    "seoTitle": "AR, LR and HPLC Grade Chemicals Explained",
+    "seoDescription": "How to choose between AR, LR and HPLC grade laboratory chemicals and what to check in a specification."
+  },
+  {
+    "id": "buying-dehydrated-culture-media",
+    "title": "Buying Dehydrated Culture Media",
+    "category": "Buying Guides",
+    "excerpt": "What to confirm before ordering media for your microbiology lab.",
+    "publishedDate": "2026-12-29",
+    "body": [
+      {
+        "heading": "Before ordering",
+        "list": [
+          "Medium name, composition and intended use",
+          "Any supplements that must be bought separately",
+          "Pack size that you can use within shelf life after opening",
+          "Storage conditions and expiry date",
+          "Quality control organisms and COA, where available"
+        ]
+      },
+      {
+        "heading": "On arrival",
+        "paragraphs": [
+          "Check the label, batch number, expiry date and seal. Store as the manufacturer directs and keep containers tightly closed, as powders can absorb moisture."
+        ]
+      }
+    ],
+    "relatedGlossary": [
+      "dehydrated-culture-media",
+      "coa",
+      "pack-size"
+    ],
+    "seoTitle": "Buying Dehydrated Culture Media",
+    "seoDescription": "A checklist for ordering dehydrated culture media: composition, supplements, pack size, storage and documents."
   },
   {
     "id": "understanding-hs-codes-pharma-exports",
-    "title": "Understanding HS Codes for Pharmaceutical Exports from India",
+    "title": "HS Codes for Lab Supplies from India",
     "category": "HS Codes",
-    "excerpt": "Chapter 30 covers finished pharmaceutical products; Chapter 29 covers the APIs. Here's how the classification actually works and why it matters for every quotation.",
+    "excerpt": "Lab supplies fall under many different customs headings. Check each item separately.",
     "publishedDate": "2026-09-14",
     "body": [
       {
         "paragraphs": [
-          "Customs classification under the Harmonized System determines duty, export-incentive eligibility, and — critically — whether a current DGFT export restriction applies to a specific product. Getting the 8-digit code right against the official DGFT ITC(HS) lookup, rather than a generic blog reference, is a basic diligence step on every quotation."
+          "Customs classify goods under the Harmonized System (HS). India's HSN codes are based on it. The first six digits are shared internationally; each country adds its own."
         ]
       },
       {
-        "heading": "The headings that matter most",
+        "heading": "Common starting points",
         "list": [
-          "3001 — Glands, organs and human/animal-derived substances (e.g. heparin)",
-          "3002 — Vaccines, antisera, biologicals, diagnostic reagents",
-          "3003 / 3004 — Medicaments in bulk (3003) or measured retail doses (3004) — the main heading for finished formulations, split into sub-headings by therapeutic class",
-          "3005 / 3006 — Dressings, sutures, contraceptives, dental materials and similar device-classified goods",
-          "2933 / 2934 / 2941 — The organic-chemistry headings covering the bulk of small-molecule and antibiotic APIs",
-          "1302 / 3003.90 — Ayurvedic and herbal extracts, often classified outside the standard medicament headings",
-          "2106.90 — Food preparations, which is usually the correct heading for nutraceuticals and food supplements, not Chapter 30",
-          "9018 / 9021 / 9022 — Medical instruments, orthopaedic appliances and diagnostic imaging apparatus"
+          "Chapters 28 and 29: inorganic and organic chemicals",
+          "Heading 3821: prepared culture media",
+          "Heading 3822: diagnostic or laboratory reagents",
+          "Chapter 39: plastics and plastic articles, including some plasticware",
+          "Heading 7017: laboratory, hygienic or pharmaceutical glassware",
+          "Chapter 90: many instruments and medical items"
         ]
       },
       {
-        "heading": "Why this changes your regulatory burden, not just your duty rate",
+        "heading": "Before you import",
         "paragraphs": [
-          "A product's HS heading often signals which regulatory regime governs it. Nutraceuticals classified under 2106.90 face a food-supplement pathway rather than drug registration; dental materials under 3006.40 are regulated as devices rather than medicines in most markets. Confirming the correct heading early avoids assuming the wrong regulatory pathway for a product."
+          "These are starting points, not a classification of your product. Stains, mixtures, kits and equipment can fall elsewhere. Confirm the code with your customs broker, because duty and controls depend on it."
         ]
       }
     ],
     "relatedGlossary": [
       "hs-code",
-      "dgft",
-      "api"
+      "hsn",
+      "gst"
     ],
-    "seoTitle": "HS Codes for Pharmaceutical Exports from India — Explained",
-    "seoDescription": "How HS/customs classification works for Indian pharmaceutical exports across formulations, APIs, devices and nutraceuticals, and why it changes your regulatory pathway."
+    "seoTitle": "HS Codes for Lab Supplies from India",
+    "seoDescription": "Common HS headings for chemicals, culture media, reagents, plasticware and glassware, and what to confirm before importing.",
+    "updatedDate": "2026-12-29"
   },
   {
-    "id": "pharma-export-licence-stack",
-    "title": "The Pharmaceutical Export Licence Stack: IEC to Destination Registration",
+    "id": "export-documents-lab-supplies",
+    "title": "Documents for Importing Lab Supplies from India",
     "category": "Documentation",
-    "excerpt": "The credentials a compliant Indian pharmaceutical exporter operates under, in the order they're actually obtained.",
-    "publishedDate": "2026-09-14",
+    "excerpt": "Shipment papers, product documents and the checks that stay with the importer.",
+    "publishedDate": "2026-12-29",
     "body": [
       {
-        "paragraphs": [
-          "The licences behind a legitimate pharmaceutical export business are sequential — several later steps require an earlier certificate number as an input. Understanding this stack helps buyers evaluate whether a supplier is operating on a genuine compliance foundation."
-        ]
-      },
-      {
-        "heading": "The sequence",
+        "heading": "Shipment documents",
         "list": [
-          "Company incorporation, PAN and current account — a private limited company is materially more credible to foreign buyers and banks than a proprietorship",
-          "Importer-Exporter Code (IEC) from DGFT — the ten-digit code without which no consignment can leave India",
-          "Wholesale drug licence, Form 20B and 21B, from the State Drug Licensing Authority — 20B covers general medicines, 21B covers Schedule C/C(1) biologicals and injectables",
-          "RCMC from Pharmexcil — mandatory for all pharmaceutical exporters, and the gateway to export incentives and market intelligence",
-          "AD Code registration with the exporter's bank, plus ICEGATE customs filing access",
-          "COPP and WHO-GMP certification — held by the manufacturing partner for a merchant exporter, issued against their plant",
-          "Export NOC from CDSCO — required only for new, unapproved, banned or NDPS-scheduled drugs, filed through the SUGAM portal",
-          "Narcotics export authorisation — only relevant for NDPS-controlled molecules, which fall outside our standard catalogue",
-          "Destination-country product registration — the step foreign regulators, not Indian ones, control, and the one that most determines actual timeline to first shipment"
-        ]
-      },
-      {
-        "heading": "What travels with every consignment",
-        "list": [
-          "Commercial invoice with HS code, Incoterm and country of origin",
-          "Batch-wise packing list",
-          "Shipping bill generated on ICEGATE",
+          "Commercial invoice",
+          "Packing list",
           "Bill of lading or airway bill",
-          "Certificate of Origin",
-          "Certificate of Analysis, batch-specific",
-          "Certificate of Pharmaceutical Product (COPP), WHO format",
-          "Free Sale Certificate",
-          "GMP certificate of the manufacturing plant",
-          "Manufacturing and wholesale licence copies",
-          "Import permit or licence of the buyer, kept on file"
+          "Certificate of origin, where required"
+        ]
+      },
+      {
+        "heading": "Product documents",
+        "paragraphs": [
+          "COA, SDS/MSDS and licence copies are requested from the manufacturer, per product, where available. List the ones you need in your enquiry."
+        ]
+      },
+      {
+        "heading": "Importer checks",
+        "paragraphs": [
+          "Import rules vary by product and destination; the importer confirms them. Diagnostics may be regulated as IVD devices, and some chemicals as hazardous or controlled, so check these before ordering."
         ]
       }
     ],
     "relatedGlossary": [
-      "iec",
-      "rcmc",
-      "ad-code",
-      "copp",
-      "export-noc"
+      "coa",
+      "sds",
+      "ivd",
+      "hs-code"
     ],
-    "seoTitle": "The Pharmaceutical Export Licence Stack Explained",
-    "seoDescription": "The sequential licences and documentation behind a compliant Indian pharmaceutical export business, from IEC to destination-country product registration."
-  },
-  {
-    "id": "why-b2b-not-consumer-checkout",
-    "title": "Why Direct-to-Consumer Prescription Medicine Export Is Illegal — and What Actually Works",
-    "category": "Export Compliance",
-    "excerpt": "The single fact that shapes every legitimate pharmaceutical export business, and why this platform is built as a B2B quotation system rather than a checkout.",
-    "publishedDate": "2026-09-14",
-    "body": [
-      {
-        "paragraphs": [
-          "An Indian website that takes an order from an individual consumer abroad and ships them prescription medicine is not operating in a grey area — it is drug importation without approval at the destination, and in the US it has produced criminal convictions of India-based web pharmacy operators. Personal-importation enforcement discretion, sometimes cited as a loophole, exists to protect individual patients in narrow circumstances and explicitly excludes any commercialised storefront. Controlled substances have no personal-use exception at all."
-        ]
-      },
-      {
-        "heading": "What this changes — and what it doesn't",
-        "paragraphs": [
-          "None of this stops legitimate export from India. It changes who a compliant exporter sells to. The legal, large route is B2B: selling to licensed importers, wholesalers, hospital groups, government tenders and registered pharmacy chains abroad, each of whom holds the import authorisation in their own country and carries the onward compliance obligation. This is why PharmaXports operates as a quotation and sourcing platform — 'Request a Quote', not 'Buy Now' — and why we ask buyers to confirm their licence status rather than accepting anonymous consumer orders."
-        ]
-      },
-      {
-        "heading": "The exception: categories with no drug-registration requirement",
-        "paragraphs": [
-          "Even there, we keep prescription and hospital-only lines on the same B2B quotation and bulk-supply model. For the nutraceuticals and AYUSH exception specifically, we do run a lightweight direct-order flow (add to cart, submit an order request) rather than a full consumer checkout — no online payment is collected, and every order is confirmed manually by our team before an invoice or bank-transfer request goes out. It is closer to an order form than a storefront, and it never extends to anything requiring a prescription."
-        ]
-      }
-    ],
-    "relatedGlossary": [
-      "b2b",
-      "schedule-h",
-      "ndps"
-    ],
-    "seoTitle": "Why Pharma Export Is B2B, Not Direct-to-Consumer",
-    "seoDescription": "Why direct-to-consumer prescription medicine export from India is illegal into most markets, and why the legal, scalable model is B2B supply to licensed buyers."
-  },
-  {
-    "id": "who-prequalification-explained",
-    "title": "WHO Prequalification: The Key to Donor-Funded Tender Procurement",
-    "category": "Market Intelligence",
-    "excerpt": "For ARVs, antimalarials, anti-TB medicines and vaccines, WHO Prequalification status is close to a prerequisite for reaching the largest institutional buyers.",
-    "publishedDate": "2026-09-14",
-    "body": [
-      {
-        "paragraphs": [
-          "WHO Prequalification (WHO PQ) is a rigorous World Health Organization assessment confirming that a specific product from a specific manufacturing site meets international quality, safety and efficacy standards. It is manufacturer- and product-specific — a company can hold WHO PQ for one product line and not another."
-        ]
-      },
-      {
-        "heading": "Why it matters commercially",
-        "paragraphs": [
-          "Global Fund, PEPFAR, UNICEF and Gavi — the dominant buyers of ARVs, antimalarials, anti-TB medicines and vaccines for low- and middle-income countries — effectively require WHO PQ status to participate in their procurement. For categories like antiretrovirals, where India supplies the majority of medicines used in these countries, PQ status plus a competitive per-patient-year price is close to the entire basis of competition."
-        ]
-      },
-      {
-        "heading": "What buyers should ask",
-        "list": [
-          "Which specific product and manufacturing site holds current WHO PQ status",
-          "Whether that status covers the exact strength and presentation being quoted",
-          "Expected reorder cadence and tender cycle for the relevant procurement programme"
-        ]
-      }
-    ],
-    "relatedGlossary": [
-      "who-pq",
-      "who-gmp"
-    ],
-    "seoTitle": "WHO Prequalification for Pharma Export — Why It Matters",
-    "seoDescription": "What WHO Prequalification means for donor-funded tender procurement of ARVs, antimalarials, anti-TB medicines and vaccines from India."
-  },
-  {
-    "id": "export-market-tiers-explained",
-    "title": "Export Market Tiers Explained: Where a New Exporter Can Realistically Compete",
-    "category": "Market Intelligence",
-    "excerpt": "Not every destination market is equally reachable. Tiering by registration burden shows where new supply relationships actually start.",
-    "publishedDate": "2026-09-14",
-    "body": [
-      {
-        "paragraphs": [
-          "Destination regulators, not Indian ones, set the real timeline for market entry. Grouping markets by registration burden — rather than treating 'export to the world' as one undifferentiated goal — is the most useful way to plan a realistic supply strategy."
-        ]
-      },
-      {
-        "heading": "Tier 1 — Highly regulated",
-        "paragraphs": [
-          "The United States, EU, UK, Japan, Canada, Australia and Switzerland require a USFDA- or EU-GMP-inspected facility and a multi-year, high-cost dossier process (ANDA in the US, MAA/decentralised procedure in the EU) for finished formulations. WHO-GMP alone does not qualify a product for these markets. The realistic route in is API supply backed by a US DMF or EU CEP, or a distribution relationship with an already-approved manufacturer — not direct finished-dose registration as a new exporter."
-        ]
-      },
-      {
-        "heading": "Tier 2 — Semi-regulated",
-        "paragraphs": [
-          "Brazil, Mexico, Russia, Turkey, South Africa, Saudi Arabia, the UAE and South Korea generally accept a WHO-GMP and COPP dossier, though several conduct their own plant inspection, and a local agent or legal representative is typically mandatory. Timelines run 12–36 months per product — a realistic year-two or year-three market once documentation processes are established."
-        ]
-      },
-      {
-        "heading": "Tier 3 — Emerging markets",
-        "paragraphs": [
-          "Nigeria, Kenya, Tanzania, Ghana, Uganda, Ethiopia, the Philippines, Vietnam, Myanmar, Cambodia, Sri Lanka, Nepal and several Central American and Andean markets accept a lighter CTD-lite dossier alongside a COPP and free-sale certificate, typically in 4–18 months. WHO Prequalification unlocks donor-funded tender procurement on top of standard registration. This is the recommended starting tier for a new exporter, buying the categories India is strongest in — ARVs, antimalarials, anti-TB medicines, antibiotics and essential-medicine generics."
-        ]
-      },
-      {
-        "heading": "Tier 0 — No drug registration at all",
-        "paragraphs": [
-          "Nutraceuticals, AYUSH, cosmetics and Class A medical devices require a food-supplement or device notification rather than drug approval in most markets, generally resolved in weeks rather than months. This is the one category where genuine direct-to-consumer e-commerce is legal — Amazon, Shopify and similar channels are viable — though we run it through the same B2B-style bulk-supply model as the rest of the catalogue."
-        ]
-      }
-    ],
-    "relatedMarkets": [
-      "africa",
-      "united-states",
-      "europe-uk"
-    ],
-    "relatedGlossary": [
-      "who-gmp",
-      "anda",
-      "who-pq"
-    ],
-    "seoTitle": "Pharma Export Market Tiers: Tier 1, 2, 3 and 0 Explained",
-    "seoDescription": "How destination-market registration burden shapes a realistic pharmaceutical export strategy from India, from highly-regulated Tier 1 to no-registration Tier 0."
+    "seoTitle": "Documents for Importing Lab Supplies from India",
+    "seoDescription": "Shipment and product documents for lab supplies exported from India, and what the importer needs to confirm."
   }
 ]

@@ -3,7 +3,7 @@ import { site } from '../data/site';
 import { buyerTypes } from '../data/taxonomy';
 import { countries } from '../lib/commerce';
 
-// One component for every enquiry entry point: the Request a Quote page, home, product, molecule, the
+// One component for every enquiry entry point: the Request a Quote page, home, product, the
 // bulk-quote modal (variant="modal"), partnership and general contact. The buyer RFQ is a 3-step workflow;
 // partnership and general enquiries are single-step. Several forms can share a page: give each its own `idp`.
 interface Props {
@@ -136,11 +136,11 @@ const id = (s: string) => `${idp}-${s}`;
           <legend class="text-base font-bold text-[color:var(--color-navy)] mb-1" tabindex="-1">Step 3 of 3: Specifications (optional)</legend>
           <p class="text-sm text-slate-500 mb-4">Skip anything you do not know yet. You can submit now.</p>
           <div class="grid sm:grid-cols-2 gap-5">
-            <div><label for={id('dosage')} class="label">Dosage form</label><input id={id('dosage')} name="dosageForm" type="text" placeholder="Tablet, capsule, injection…" class="field" /></div>
-            <div><label for={id('strength')} class="label">Strength</label><input id={id('strength')} name="strength" type="text" class="field" /></div>
-            <div><label for={id('packaging')} class="label">Packaging</label><input id={id('packaging')} name="packaging" type="text" placeholder="e.g. 10 x 10 blister" class="field" /></div>
+            <div><label for={id('dosage')} class="label">Catalogue code or CAS</label><input id={id('dosage')} name="dosageForm" type="text" class="field" /></div>
+            <div><label for={id('strength')} class="label">Grade / specification</label><input id={id('strength')} name="strength" type="text" placeholder="e.g. AR, LR, HPLC" class="field" /></div>
+            <div><label for={id('packaging')} class="label">Packaging</label><input id={id('packaging')} name="packaging" type="text" placeholder="e.g. 500 g bottle, box of 100" class="field" /></div>
             <div><label for={id('market')} class="label">Target market</label><input id={id('market')} name="targetMarket" type="text" placeholder="e.g. Nigeria, UAE, Philippines" class="field" /></div>
-            <div><label for={id('price')} class="label">Target price</label><input id={id('price')} name="targetPrice" type="text" placeholder="e.g. 0.02 per tablet" class="field" /></div>
+            <div><label for={id('price')} class="label">Target price</label><input id={id('price')} name="targetPrice" type="text" placeholder="e.g. 4.50 per pack" class="field" /></div>
             <div>
               <label for={id('currency')} class="label">Currency preference</label>
               <select id={id('currency')} name="currency" class="field">{currencies.map((c) => <option value={c === 'No preference' ? '' : c}>{c}</option>)}</select>

@@ -54,13 +54,12 @@ export const marketSkyline: Record<string, 'us' | 'eu' | 'africa' | 'latam' | 'c
 };
 
 export const buyerTypes = [
-  { id: 'importer', name: 'Importers', description: 'Licensed importers of record who clear pharmaceutical consignments and hold the import authorisation in their own country.' },
-  { id: 'distributor', name: 'Distributors', description: 'Regional and national distributors managing onward supply to pharmacies, clinics and hospitals.' },
-  { id: 'wholesaler', name: 'Wholesalers', description: 'Wholesale pharmaceutical traders supplying pharmacy and institutional channels at volume.' },
-  { id: 'hospital', name: 'Hospital Groups', description: 'Private and public hospital networks sourcing formulations, devices and institutional supplies directly.' },
-  { id: 'government', name: 'Government / Tender Buyers', description: 'Ministries of health and government procurement bodies buying through formal tender processes.' },
-  { id: 'ngo', name: 'NGOs', description: 'NGOs and donor-funded health programmes procuring essential medicines, ARVs, antimalarials and vaccines at scale.' },
-  { id: 'pharmacy-chain', name: 'Pharmacy Chains', description: 'Registered retail pharmacy chains sourcing OTC, nutraceutical and prescription lines through licensed wholesale channels.' },
-  { id: 'drop-shipper', name: 'Drop Shippers', description: 'Licensed online sellers fulfilling orders to end customers where permitted. Limited to OTC, nutraceutical, AYUSH and device lines; prescription medicines are never drop-shipped to consumers.' },
-  { id: 'manufacturer', name: 'Pharmaceutical Manufacturers', description: 'Formulators and manufacturers sourcing APIs and pharmaceutical intermediates.' },
+  { id: 'importer', name: 'Importers', description: 'Importers of record who clear consignments in their own country.' },
+  { id: 'distributor', name: 'Distributors', description: 'Distributors supplying labs, hospitals and institutions.' },
+  { id: 'wholesaler', name: 'Wholesalers', description: 'Traders supplying lab and medical products in volume.' },
+  { id: 'hospital', name: 'Hospitals & Diagnostic Labs', description: 'Hospitals and diagnostic labs buying reagents, kits and consumables.' },
+  { id: 'government', name: 'Government / Tender Buyers', description: 'Government bodies buying through formal tenders.' },
+  { id: 'ngo', name: 'NGOs', description: 'NGOs and donor-funded programmes procuring lab and medical supplies.' },
+  { id: 'research-lab', name: 'Universities & Research Labs', description: 'Universities and research laboratories.' },
+  { id: 'manufacturer', name: 'Manufacturers', description: 'Manufacturers buying for their quality-control labs.' },
 ] as const;

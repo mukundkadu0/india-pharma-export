@@ -5,7 +5,7 @@
 export const site = {
   name: 'PharmaXports',
   legalName: 'PharmaXports', // CONFIGURE: registered legal entity name
-  tagline: 'Trusted Medicines. Healthier Tomorrow.',
+  tagline: 'Lab Supplies from India.',
   domain: 'pharmaxports.com',
   // www is canonical — the apex 308-redirects to it on Vercel.
   url: 'https://www.pharmaxports.com',

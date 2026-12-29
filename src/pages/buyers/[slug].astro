@@ -13,7 +13,7 @@ const others = buyerSegments.filter((x) => x.slug !== b.slug);
 ---
 
 <BaseLayout
-  title={`${b.navLabel} — Pharmaceutical Sourcing from India | PharmaXports`}
+  title={`${b.navLabel} — Lab Supplies from India | PharmaXports`}
   description={`${b.headline}. ${b.intro}`.slice(0, 300)}
 >
   <div class="container-page pt-6">
@@ -47,13 +47,13 @@ const others = buyerSegments.filter((x) => x.slug !== b.slug);
 <details class="drop">
 <summary>Documents</summary>
 <div>
-<ul class="list-disc pl-5 space-y-1">{b.documents.map((v) => <li>{v}</li>)}</ul><p class="mt-2">Available on request, per product. These belong to the manufacturing partner, not to PharmaXports.</p>
+<ul class="list-disc pl-5 space-y-1">{b.documents.map((v) => <li>{v}</li>)}</ul><p class="mt-2">Requested from the manufacturer, per product, where available.</p>
 </div>
 </details>
 <details class="drop">
 <summary>Quotation and supply</summary>
 <div>
-<p>{b.matching}</p>{b.caution && <p class="mt-3">{b.caution}</p>}<p class="mt-3">See <a class="underline" href="/compliance/">Quality &amp; Compliance</a>.</p>
+<p>{b.matching}</p>{b.caution && <p class="mt-3">{b.caution}</p>}<p class="mt-3">See <a class="underline" href="/compliance/">Quality &amp; documents</a>.</p>
 </div>
 </details>
       </div>

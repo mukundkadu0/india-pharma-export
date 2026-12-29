@@ -10,16 +10,16 @@ const categories = [...new Set(resources.map((r) => r.data.category))];
 ---
 
 <BaseLayout
-  title="Resources — Pharma Export Guides, Compliance & Market Intelligence"
-  description="An editorial knowledge centre for international pharmaceutical buyers: export guides, compliance explainers, HS code references and market intelligence from PharmaXports."
+  title="Lab Supply Buying Guides"
+  description="Short guides to buying lab chemicals, culture media and other lab supplies from India, including documents and HS codes."
 >
   <div class="container-page pt-6">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Resources' }]} />
   </div>
 
   <section class="container-page pt-6 pb-10">
-    <h1 class="font-display text-3xl sm:text-4xl text-[color:var(--color-navy)] max-w-2xl">From Product Search to Export Documentation</h1>
-    <p class="mt-3 text-slate-600 max-w-2xl">Practical, factual guides for international buyers evaluating pharmaceutical supply from India — market intelligence, compliance explainers, HS codes and documentation.</p>
+    <h1 class="font-display text-3xl sm:text-4xl text-[color:var(--color-navy)] max-w-2xl">Lab Supply Buying Guides</h1>
+    <p class="mt-3 text-slate-600 max-w-2xl">Practical guides for buyers of lab supplies from India: enquiries, grades, culture media, HS codes and documents.</p>
     <div class="mt-6 flex flex-wrap gap-2">
       {categories.map((c) => <span class="text-xs px-3 py-1.5 rounded-full bg-slate-100 text-slate-600">{c}</span>)}
     </div>
@@ -41,7 +41,7 @@ const categories = [...new Set(resources.map((r) => r.data.category))];
 
   <CTASection
     heading="Can't Find What You're Looking For?"
-    body="Our team can walk you through market and compliance considerations for your specific product."
+    body="Send us your question about a product or document."
     primaryLabel="Contact Us"
     primaryHref="/contact/"
   />

@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
     ...markets.map((m) => ({
       type: 'market',
       title: m.data.name,
-      subtitle: m.data.tierLabel,
+      subtitle: m.data.countries.join(', '),
       url: `/markets/${m.data.id}/`,
       keywords: m.data.countries,
     })),

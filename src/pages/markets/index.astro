@@ -8,15 +8,15 @@ const markets = await getCollection('markets');
 ---
 
 <BaseLayout
-  title="Export Markets — Where PharmaXports Sources & Ships"
-  description="Explore pharmaceutical export markets from India: Africa, South-East Asia, the Middle East, Latin America, CIS & Russia, Europe & UK, and the United States, each with its own registration pathway and realistic timeline."
+  title="Export Markets for Lab Supplies from India | PharmaXports"
+  description="Source lab supplies from India for Africa, South-East Asia, the Middle East, Latin America, CIS & Russia, Europe & UK and the United States."
 >
   <div class="container-page pt-6">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Markets' }]} />
   </div>
   <section class="container-page pt-6 pb-20">
     <h1 class="section-title">Where do you need it shipped?</h1>
-    <p class="section-lead mt-2">Pick your region. Rules depend on the product and country.</p>
+    <p class="section-lead mt-2">Pick your region. Import rules vary by product and destination.</p>
     <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8">
       {markets.map((m) => (
         <a href={`/markets/${m.data.id}/`} class="group">

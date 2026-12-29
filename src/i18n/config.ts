@@ -1,6 +1,6 @@
 // Internationalisation architecture. Only English is implemented and enabled today.
 // A language appears in the switcher, in hreflang and in the sitemap ONLY when `enabled` is true,
-// and it must not be set to true until every page has human-reviewed pharmaceutical and
+// and it must not be set to true until every page has human-reviewed product and
 // regulatory translations. See docs/DESIGN_SYSTEM.md ("Adding a language").
 //
 // URL scheme: English stays at the root (/products/...). Other languages live under a

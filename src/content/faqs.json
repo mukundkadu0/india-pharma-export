@@ -1,86 +1,92 @@
 [
   {
-    "id": "bulk-request",
-    "question": "Can I request bulk pharmaceutical products from India?",
-    "answer": "Yes. PharmaXports operates as a B2B sourcing and export platform for licensed importers, distributors, wholesalers, hospital groups and government procurement bodies. Submit your requirement through our bulk requirement form or request a quote on any product page, and our team will confirm suitable products, supply options and regulatory considerations for your target market.",
-    "category": "Ordering"
+    "id": "what-products",
+    "question": "What products do you supply?",
+    "answer": "Laboratory chemicals, culture media, diagnostics, labware, lab equipment and medical consumables. Browse the Products pages for pack sizes and catalogue codes.",
+    "category": "Products"
   },
   {
-    "id": "which-countries",
-    "question": "Which countries do you export to?",
-    "answer": "We work primarily across Africa, South-East Asia, the Middle East, Latin America and CIS markets, where WHO-GMP and COPP documentation from our manufacturing partners is generally sufficient for registration. Europe, the UK and the United States are highly regulated (Tier 1) markets we support mainly through API supply and manufacturing-partner distribution arrangements rather than direct finished-formulation registration — see our Markets pages for the honest picture per region.",
-    "category": "Markets"
+    "id": "manufacturer",
+    "question": "Do you manufacture the products?",
+    "answer": "No. PharmaXports is a merchant exporter from India. We source from manufacturers and handle the export.",
+    "category": "Products"
+  },
+  {
+    "id": "listing-details",
+    "question": "What information do the product listings show?",
+    "answer": "Pack sizes and catalogue codes, plus CAS number, grade, HSN code and GST rate where known.",
+    "category": "Products"
+  },
+  {
+    "id": "coa-sds",
+    "question": "Can I get a COA or SDS?",
+    "answer": "Documents such as a COA or SDS/MSDS are requested from the manufacturer, per product, where available. Name the documents you need in your enquiry.",
+    "category": "Products"
+  },
+  {
+    "id": "bulk-request",
+    "question": "Can I buy lab supplies in bulk from India?",
+    "answer": "Yes. We quote for importers, distributors, wholesalers, hospitals, labs, universities, government and tender buyers, NGOs and manufacturers.",
+    "category": "Ordering"
   },
   {
     "id": "how-to-quote",
     "question": "How do I request a quotation?",
-    "answer": "Use the 'Get a Quote' button on any product page to add it to your inquiry list, or go directly to Request a Quote to submit your requirement — product, dosage form, strength, estimated quantity, target market and delivery timeline. Our team reviews regulatory and market-fit considerations before responding with a formal quotation.",
+    "answer": "Add products to your inquiry list from the catalogue, or go to Request a Quote. Include catalogue codes, pack sizes, quantities and the destination country.",
     "category": "Ordering"
   },
   {
-    "id": "supply-apis",
-    "question": "Do you supply APIs?",
-    "answer": "Yes. We support Active Pharmaceutical Ingredient sourcing for formulators and manufacturers, with Certificate of Analysis documentation and dossier support (CEP/DMF status confirmed per manufacturing partner) for destination registration.",
-    "category": "Products"
-  },
-  {
-    "id": "supply-formulations",
-    "question": "Do you supply finished formulations?",
-    "answer": "Yes, across tablets, capsules, injectables and other finished dosage forms sourced from WHO-GMP certified manufacturing partners, for B2B supply to licensed importers, wholesalers and institutional buyers. We do not sell prescription medicines directly to individual consumers.",
-    "category": "Products"
-  },
-  {
-    "id": "destination-registration",
-    "question": "Can you support destination-country registration?",
-    "answer": "We can support the documentation your local regulatory consultant or agent will need — COPP, GMP certificate, Certificate of Analysis, free-sale certificate and dossier materials from our manufacturing partners. Destination-country product registration is a country-specific, often multi-month to multi-year process handled with a local regulatory consultant; we are not a substitute for one.",
-    "category": "Compliance"
-  },
-  {
-    "id": "documents-required",
-    "question": "What documents are required for pharma exports?",
-    "answer": "A standard consignment travels with a commercial invoice, packing list, shipping bill, bill of lading/airway bill, certificate of origin, certificate of analysis, Certificate of Pharmaceutical Product (COPP), free sale certificate, GMP certificate and manufacturing/wholesale licence copies. Additional documents — Export NOC, narcotics authorisation, stability data, cold-chain logs — apply depending on the product category. See our Compliance page for the full picture.",
-    "category": "Compliance"
+    "id": "prices",
+    "question": "Why are no prices shown?",
+    "answer": "Supply is quote-based. The price depends on the products, pack sizes, quantities, destination and trade terms.",
+    "category": "Ordering"
   },
   {
     "id": "moq-question",
     "question": "What is the MOQ?",
-    "answer": "MOQ varies by product, packaging format and manufacturing partner, so we do not publish a fixed figure on product listings. Request a quote and we'll confirm minimum order quantity alongside pricing and lead time for your specific requirement.",
+    "answer": "It can vary by product, pack size and manufacturer, so listings show no fixed figure. We confirm it with your quotation.",
     "category": "Ordering"
   },
   {
     "id": "custom-list",
-    "question": "Can I request a custom product list?",
-    "answer": "Yes. Add multiple products to your inquiry list as you browse the catalogue, or upload an existing RFQ/product list on the bulk requirement form, and our team will respond against your full list rather than one product at a time.",
+    "question": "Can I send my own product list?",
+    "answer": "Yes. Send your full list through the request form, with specifications or brand preferences, and we will respond to the list as a whole.",
     "category": "Ordering"
   },
   {
     "id": "export-timeline",
-    "question": "How long does export processing take?",
-    "answer": "This depends heavily on the product category and destination. Once a quotation is agreed, standard documentation and shipment processing typically takes a few weeks. Destination-country product registration — where required — is the real timeline driver and can range from a few months in emerging markets to several years in highly regulated markets like the US or EU. We give you a realistic estimate for your specific product and market at quotation stage.",
-    "category": "Compliance"
+    "question": "How long does an order take?",
+    "answer": "It depends on the products, quantities, documents and destination. Tell us your required date in the enquiry so we can check it when quoting.",
+    "category": "Ordering"
   },
   {
     "id": "hospitals-tenders",
-    "question": "Do you supply hospitals and government tenders?",
-    "answer": "Yes. Essential medicines, vaccines, emergency and critical-care products, and antimalarial/antiretroviral/anti-TB categories are commonly supplied through hospital and government-tender channels, including donor-funded procurement programmes where our manufacturing partners hold WHO Prequalification.",
-    "category": "Markets"
-  },
-  {
-    "id": "prescription-vs-otc",
-    "question": "How do I know if a product needs a prescription to be sold in my market?",
-    "answer": "We show each product's Indian prescription schedule (non-scheduled/OTC, Schedule H, H1 or X) as a starting reference, but destination classification can differ — the same molecule can be pharmacy-only in India and general-sale elsewhere, or the reverse. We always recommend verifying current classification with your own country's drug authority before finalising an order.",
-    "category": "Compliance"
+    "question": "Do you quote for hospitals and tenders?",
+    "answer": "Yes. Send the tender or item list with specifications, required documents and the submission deadline.",
+    "category": "Ordering"
   },
   {
     "id": "consumer-orders",
-    "question": "Can individual consumers order prescription medicine through this website?",
-    "answer": "No. This is a B2B platform for licensed importers, distributors, wholesalers, hospitals and government buyers. We do not process consumer orders or ship prescription medicines to individuals, which is illegal in almost every market and something we take seriously.",
+    "question": "Can individuals order through this website?",
+    "answer": "No. This is a B2B service for businesses and institutions.",
     "category": "General"
   },
   {
-    "id": "nutraceuticals-different",
-    "question": "Are nutraceuticals and AYUSH products handled differently from pharmaceuticals?",
-    "answer": "Yes — nutraceuticals and AYUSH products are typically regulated as food supplements rather than medicines, governed by an FSSAI licence rather than a drug licence, with a materially lighter registration path in most destination markets. We still handle these as B2B quotations rather than a consumer checkout.",
-    "category": "Products"
+    "id": "which-countries",
+    "question": "Which countries do you export to?",
+    "answer": "Tell us your destination in the enquiry. Our Markets pages describe the main regions. What can be shipped depends on the product and the destination's import rules.",
+    "category": "Markets"
+  },
+  {
+    "id": "destination-registration",
+    "question": "Do products need registration or an import permit?",
+    "answer": "Import rules vary by product and destination; the importer confirms them. Diagnostics may be regulated as IVD devices and some chemicals as hazardous or controlled, so check before ordering.",
+    "category": "Compliance"
+  },
+  {
+    "id": "documents-required",
+    "question": "What documents come with an export shipment?",
+    "answer": "Usually a commercial invoice, packing list and bill of lading or airway bill, with a certificate of origin if required. COA, SDS or licence copies are requested from the manufacturer, per product, where available. Tell us what your customs or authority asks for.",
+    "category": "Compliance"
   }
 ]

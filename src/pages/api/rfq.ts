@@ -179,8 +179,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const detail = [
     lead.partnershipType ? `Partnership type: ${lead.partnershipType}` : '',
     `Buyer type: ${lead.buyerType}`,
-    `Dosage form: ${lead.dosageForm}`,
-    `Strength: ${lead.strength}`,
+    `Catalogue code / CAS: ${lead.dosageForm}`,
+    `Grade / specification: ${lead.strength}`,
     `Packaging: ${lead.packaging}`,
     `Target market: ${lead.targetMarket}`,
     `Delivery date: ${lead.deliveryDate}`,

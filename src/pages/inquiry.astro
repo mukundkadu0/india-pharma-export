@@ -142,7 +142,7 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
         <div class="min-w-0">
           <p class="text-sm font-medium text-[color:var(--color-ink)] truncate">${item.name}</p>
           <label class="text-xs text-slate-500" for="qty-${i}">Estimated quantity</label>
-          <input id="qty-${i}" data-idx="${i}" class="qty-input mt-1 block w-40 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" placeholder="e.g. 50,000 units" />
+          <input id="qty-${i}" data-idx="${i}" class="qty-input mt-1 block w-40 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" placeholder="e.g. 20 packs" />
         </div>
         <button type="button" data-remove="${item.id}" aria-label="Remove ${item.name}" class="shrink-0 text-slate-500 hover:text-[color:var(--color-error)]">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-5 h-5"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>

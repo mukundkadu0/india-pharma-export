@@ -6,8 +6,8 @@ import { buyerSegments } from '../../data/buyers';
 ---
 
 <BaseLayout
-  title="Buyer Solutions — Pharmaceutical Sourcing for Importers, Distributors, Hospitals and Tenders | PharmaXports"
-  description="How PharmaXports supports importers, distributors, wholesalers, hospitals, government and tender buyers, NGOs, pharmaceutical manufacturers and pharmacy chains sourcing from India."
+  title="Buyer Solutions — Lab Supplies for Importers, Distributors, Labs and Tenders | PharmaXports"
+  description="How PharmaXports supports importers, distributors, wholesalers, hospitals and diagnostic labs, tender buyers, NGOs, manufacturers and research labs sourcing lab supplies from India."
 >
   <div class="container-page pt-6">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Buyer Solutions' }]} />
@@ -16,7 +16,7 @@ import { buyerSegments } from '../../data/buyers';
     <p class="eyebrow">Buyer solutions</p>
     <h1 class="section-title mt-2 text-3xl sm:text-4xl">Sourcing built around how you buy</h1>
     <span class="gold-rule mt-4"></span>
-    <p class="section-lead mt-5">An importer, a hospital and a tender office all need different information and different documents. Pick the segment closest to yours.</p>
+    <p class="section-lead mt-5">An importer, a research lab and a tender office all need different information and different documents. Pick the segment closest to yours.</p>
     <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {buyerSegments.map((b) => (
         <a href={`/buyers/${b.slug}/`} class="card card-hover p-5 flex flex-col">

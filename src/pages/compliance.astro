@@ -2,65 +2,42 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
-import Badge from '../components/Badge.astro';
 import CTASection from '../components/CTASection.astro';
-import { indiaSources, globalSources, destinationSources } from '../data/authorities';
-
-const licenceSteps = [
-  { n: '01', title: 'Company, PAN & Current Account', authority: 'MCA / Bank', body: 'A private limited company or LLP, PAN and current account — foreign buyers and banks treat a private limited structure as materially more credible.' },
-  { n: '02', title: 'Importer-Exporter Code (IEC)', authority: 'DGFT', body: 'The ten-digit code without which no consignment can leave India, linked to PAN.' },
-  { n: '03', title: 'Wholesale Drug Licence — Form 20B & 21B', authority: 'State FDA', body: 'Form 20B covers general medicines; 21B covers Schedule C and C(1) — biologicals, injectables and vaccines. Both are required to access the full catalogue.' },
-  { n: '04', title: 'RCMC from Pharmexcil', authority: 'Pharmexcil', body: 'Registration-cum-Membership Certificate, mandatory for all pharmaceutical exporters and the gateway to export incentives and market intelligence.' },
-  { n: '05', title: 'AD Code Registration + ICEGATE', authority: 'Bank / Customs', body: "The exporter's bank-issued Authorised Dealer code, registered at each port, without which customs cannot generate a shipping bill." },
-  { n: '06', title: 'COPP / WHO-GMP Certificate', authority: 'State FDA / CDSCO', body: "The Certificate of Pharmaceutical Product, in WHO format — for a merchant exporter, obtained through the manufacturing partner and issued against their plant." },
-  { n: '07', title: 'Export NOC from CDSCO', authority: 'CDSCO Zonal Office', body: 'Required for new drugs, drugs unapproved in India but legal at the destination, banned drugs and NDPS substances — filed via the SUGAM portal. Not required for most standard, approved formulations.' },
-  { n: '08', title: 'Destination-Country Registration', authority: 'Foreign Regulator', body: 'Each destination country registers each product separately. This is usually the longest step — foreign regulators, not Indian ones, set the real timeline.' },
-];
+import { officialSources } from '../data/authorities';
 
 const documents = [
-  ['Commercial invoice: HS code, Incoterm, country of origin', 'Exporter'],
-  ['Packing list: batch-wise, net and gross weights', 'Exporter'],
-  ['Shipping bill: generated on ICEGATE against the AD Code', 'Exporter / customs broker'],
+  ['Commercial invoice', 'Exporter'],
+  ['Packing list', 'Exporter'],
+  ['Shipping bill', 'Exporter / customs broker'],
   ['Bill of lading / airway bill', 'Carrier'],
-  ['Certificate of Origin: preferential where an FTA applies', 'Authorised issuing agency'],
-  ['Certificate of Analysis: batch-specific', 'Manufacturing partner'],
-  ['Certificate of Pharmaceutical Product (COPP): WHO format', 'Licensing authority, via manufacturing partner'],
-  ['Free Sale Certificate', 'Licensing authority'],
-  ['GMP certificate of the manufacturing plant', 'Manufacturing partner (issued by its regulator)'],
-  ['Manufacturing and wholesale licence copies: Form 25/28, 20B/21B', 'Manufacturing partner / exporter'],
-  ['Import permit or licence of the buyer', 'Buyer, from its own authority'],
-  ['Export NOC: where the product category requires one', 'CDSCO'],
-  ['Cold-chain / temperature log: for Schedule C & C(1) goods', 'Carrier / manufacturing partner'],
-  ['Insurance certificate: for CIF terms', 'Insurer'],
+  ['Certificate of Origin', 'Authorised issuing agency'],
+  ['Insurance certificate, where insured', 'Insurer'],
+  ['Certificate of Analysis (COA)', 'Manufacturer, per product, where available'],
+  ['Safety Data Sheet (SDS/MSDS)', 'Manufacturer, per product, where available'],
+  ['Manufacturer licences', 'Manufacturer, per product, where available'],
+  ['Import permit or licence, where required', 'Buyer, from its own authority'],
 ];
 
 const layers = [
-  { icon: 'building', t: 'PharmaXports company credentials', d: 'Our own registrations and licences. Shown only where verified and configured in the site. None are claimed on this page.' },
-  { icon: 'flask', t: 'Manufacturer credentials', d: 'GMP certificates, manufacturing licences and any WHO prequalification belong to each manufacturing partner. Provided on request, per product.' },
-  { icon: 'document', t: 'Product-specific documents', d: 'Certificate of Analysis, specification, COPP and stability data are issued per product or batch, not for PharmaXports as a whole.' },
-  { icon: 'globe', t: 'Destination-country requirements', d: 'Import authority, product registration, labelling and permits are set by the destination country and checked per enquiry.' },
-];
-
-const exportStatuses = [
-  { label: 'Free', desc: 'Freely exportable under a wholesale licence and RCMC. No CDSCO Export NOC needed for standard approved formulations.', className: 'text-[color:var(--color-success)]' },
-  { label: 'NOC / Conditional', desc: 'Needs a CDSCO Export NOC, a sector permission, or is subject to periodic DGFT quantity restrictions.', className: 'text-[color:var(--color-warning)]' },
-  { label: 'Controlled', desc: 'NDPS or psychotropic. Narcotics Commissioner authorisation, PO-specific quantity NOC, and destination bans may apply.', className: 'text-[color:var(--color-error)]' },
-  { label: 'Prohibited', desc: 'Cannot be exported, or only under exceptional case-by-case central government permission.', className: 'text-[color:var(--color-error)]' },
+  { icon: 'building', t: 'PharmaXports', d: 'A merchant exporter. We do not manufacture. A manufacturer\u2019s documents are never presented as our own.' },
+  { icon: 'flask', t: 'Manufacturer', d: 'Licences and other manufacturer documents are requested per product, where available.' },
+  { icon: 'document', t: 'Product', d: 'COA, SDS/MSDS and specifications are requested per product, where available.' },
+  { icon: 'globe', t: 'Destination', d: 'Import rules vary by product and destination. The importer confirms them.' },
 ];
 ---
 
 <BaseLayout
-  title="Compliance — Pharmaceutical Export Regulatory Framework"
-  description="How PharmaXports operates within Indian pharmaceutical export regulation: the licence stack, export status classifications, shipment documentation, and why this is a B2B-only platform."
+  title="Quality & Documents | PharmaXports"
+  description="Which documents you can request for lab supplies sourced through PharmaXports, who provides them, and what needs checking before export."
 >
   <div class="container-page pt-6">
-    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Compliance' }]} />
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Quality & documents' }]} />
   </div>
 
   <section class="container-page pt-6 pb-10">
-    <h1 class="font-display text-3xl sm:text-4xl text-[color:var(--color-navy)] max-w-2xl">Compliance You Can Trust</h1>
+    <h1 class="font-display text-3xl sm:text-4xl text-[color:var(--color-navy)] max-w-2xl">Quality &amp; documents</h1>
     <p class="mt-3 text-slate-600 max-w-2xl">
-      We operate as a merchant exporter — sourcing from WHO-GMP certified Indian manufacturing partners — within the regulatory framework below. Requirements vary by product, destination and export status; this page explains the framework, not a guarantee of outcome for any specific shipment.
+      We are a merchant exporter sourcing lab supplies from India. Tell us which documents you need with your enquiry.
     </p>
   </section>
 
@@ -68,19 +45,16 @@ const exportStatuses = [
     <div class="container-page py-6 flex items-start gap-3">
       <Icon name="shield" class="w-6 h-6 text-amber-700 shrink-0 mt-0.5" />
       <p class="text-sm text-amber-800 leading-relaxed">
-        <strong>Direct-to-consumer prescription medicine export is illegal into almost every market.</strong> This platform operates strictly B2B — selling to licensed importers, wholesalers, hospital groups and government buyers who hold the import authorisation in their own country. We do not process consumer orders or ship prescription medicines to individuals. Read more in our guide on
-        <a href="/resources/why-b2b-not-consumer-checkout/" class="underline font-medium">why this is a B2B platform</a>.
+        <strong>B2B only.</strong> We quote businesses and institutions, not individual consumers.
       </p>
     </div>
   </section>
 
   <section class="container-page pb-16" id="official-sources">
     <div class="max-w-4xl border-b border-slate-200">
-<details class="drop">
-<summary>Who holds which certificate</summary>
+<details class="drop" open>
+<summary>Who provides what</summary>
 <div>
-
-    <p class="mt-2 text-slate-600 max-w-2xl text-sm">Four separate layers. A partner&rsquo;s certificate is never presented as PharmaXports&rsquo; own.</p>
     <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {layers.map((l) => (
         <div class="card p-5">
@@ -93,46 +67,7 @@ const exportStatuses = [
 </div>
 </details>
 <details class="drop">
-<summary>Indian export licences, in order</summary>
-<div>
-
-    <p class="text-slate-600 max-w-2xl">These steps are sequential — several later steps require an earlier certificate as an input. Not every step applies identically to every product; a standard freely-exportable formulation, for example, does not require an Export NOC.</p>
-    <ol class="relative border-l-2 border-[color:var(--color-gold)]/60 ml-3 space-y-6">
-      {licenceSteps.map((step) => (
-        <li class="pl-6 relative">
-          <span class="absolute -left-[0.95rem] top-0 grid place-items-center w-7 h-7 rounded-full bg-[color:var(--color-navy)] text-white text-[11px] font-bold">{step.n}</span>
-          <div class="card p-4">
-            <div class="flex items-start justify-between gap-3 flex-wrap">
-              <h3 class="font-bold text-[color:var(--color-navy)]">{step.title}</h3>
-              <span class="chip">{step.authority}</span>
-            </div>
-            <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{step.body}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-</div>
-</details>
-<details class="drop">
-<summary>Which products can be exported</summary>
-<div>
-    <div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {exportStatuses.map((s) => (
-          <div class="bg-white rounded-2xl p-5">
-            <p class={`font-semibold ${s.className}`}>{s.label}</p>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{s.desc}</p>
-          </div>
-        ))}
-      </div>
-      <p class="mt-6 text-sm text-slate-600 max-w-2xl">
-        Prescription status (whether a molecule can be sold without a prescription) is a separate question from export status. A molecule can be prescription-only in India but freely exportable — most of our catalogue — because the buyer's own pharmacy holds the prescription obligation, not us. See our <a href="/glossary/schedule-h/" class="underline text-[color:var(--color-blue)]">Schedule H</a> glossary entry for more.
-      </p>
-    </div>
-</div>
-</details>
-<details class="drop">
-<summary>Shipping documents</summary>
+<summary>Documents</summary>
 <div>
 
     <div class="overflow-x-auto card">
@@ -146,74 +81,32 @@ const exportStatuses = [
         </tbody>
       </table>
     </div>
-    <p class="mt-3 text-xs text-slate-500">Which documents apply varies by product and destination. The list is a guide, not legal advice.</p>
+    <p class="mt-3 text-xs text-slate-500">Which documents apply varies by product and destination.</p>
 </div>
 </details>
 <details class="drop">
-<summary>Special-handling products</summary>
+<summary>Checks before export</summary>
 <div>
-    <div>
-      <div class="grid sm:grid-cols-2 gap-5 text-sm">
-        <div class="rounded-2xl border border-slate-200 p-5">
-          <h3 class="font-semibold mb-2">NDPS-Controlled Molecules</h3>
-          <p class="text-slate-600 leading-relaxed">Narcotics, psychotropics and a defined Schedule X list require Narcotics Commissioner authorisation under NDPS Rules 55 & 58, decided within 21 working days, plus a purchase-order-specific CDSCO NOC. These are not part of our standard quotable catalogue.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 p-5">
-          <h3 class="font-semibold mb-2">Vaccines & Biologicals</h3>
-          <p class="text-slate-600 leading-relaxed">Requires Form 21B, a validated cold chain, and — for UN procurement — WHO Prequalification. Quoted only against verified institutional or programme buyers.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 p-5">
-          <h3 class="font-semibold mb-2">Nutraceuticals & AYUSH</h3>
-          <p class="text-slate-600 leading-relaxed">Regulated as food supplements in most markets — an FSSAI licence, not a drug licence, governs manufacture and export. Structure-function claims only; no disease-treatment claims.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 p-5">
-          <h3 class="font-semibold mb-2">Tier 1 Markets (US, EU, UK, Japan)</h3>
-          <p class="text-slate-600 leading-relaxed">Finished-formulation supply requires an ANDA/EU-GMP-inspected manufacturing partner. We do not claim capability we do not hold — see our <a href="/markets/united-states/" class="underline">United States</a> and <a href="/markets/europe-uk/" class="underline">Europe & UK</a> market pages.</p>
-        </div>
-      </div>
-    </div>
+      <ul class="space-y-2 text-sm text-slate-600">
+        <li><strong>Diagnostics</strong> may be regulated as in-vitro diagnostic (IVD) devices.</li>
+        <li><strong>Some chemicals</strong> may be hazardous or controlled.</li>
+        <li><strong>Export and import permission</strong> is checked per product and destination.</li>
+      </ul>
 </div>
 </details>
 <details class="drop">
-<summary>Official regulator websites</summary>
+<summary>Official websites</summary>
 <div>
-
-    <p class="text-slate-600 max-w-2xl">
-      Requirements are set by regulators, not by PharmaXports. These are the official websites. We link to them so buyers can check current rules themselves. They are external sites that we do not control, and
-      a link is not a statement that any product is approved there.
+    <p class="text-slate-600 max-w-2xl text-sm mb-4">
+      External sites we do not control, for checking current Indian export rules.
     </p>
-
-    {[{ t: 'India: export side', list: indiaSources }, { t: 'International', list: globalSources }].map((g) => (
-      <div class="mb-8">
-        <h3 class="font-bold text-[color:var(--color-navy)] mb-3">{g.t}</h3>
-        <div class="grid sm:grid-cols-2 gap-4">
-          {g.list.map((s) => (
+    <div class="grid sm:grid-cols-2 gap-4">
+      {officialSources.map((s) => (
             <a href={s.url} target="_blank" rel="noopener noreferrer" class="card card-hover p-4 block">
               <p class="font-bold text-[color:var(--color-teal-dark)]">{s.name} <span class="sr-only">(opens the official site in a new tab)</span><span aria-hidden="true">↗</span></p>
               <p class="text-xs text-slate-600">{s.org}</p>
               <p class="mt-2 text-sm text-slate-700 leading-snug"><span class="font-semibold">What you can check:</span> {s.verify}</p>
             </a>
-          ))}
-        </div>
-      </div>
-    ))}
-
-    <h3 class="font-bold text-[color:var(--color-navy)] mb-1">Destination-country regulators</h3>
-    <p class="text-sm text-slate-600 mb-4 max-w-2xl">A starting list of regulators for regions we are asked about. It is not complete, and it does not mean PharmaXports covers or holds registrations in these countries. Ask us if your country is not listed.</p>
-    <div class="space-y-6">
-      {Object.values(destinationSources).map((r) => (
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">{r.region}</p>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {r.items.map((s) => (
-              <a href={s.url} target="_blank" rel="noopener noreferrer" class="card card-hover p-4 block">
-                <p class="font-bold text-[color:var(--color-teal-dark)]">{s.name} <span class="sr-only">(opens the official site in a new tab)</span><span aria-hidden="true">↗</span></p>
-                <p class="text-xs text-slate-600">{s.org}</p>
-                <p class="mt-2 text-sm text-slate-700 leading-snug"><span class="font-semibold">What you can check:</span> {s.verify}</p>
-              </a>
-            ))}
-          </div>
-        </div>
       ))}
     </div>
 </div>
@@ -223,7 +116,7 @@ const exportStatuses = [
 <div>
     <div class="rounded-2xl border-2 border-amber-300 bg-amber-50 p-6 sm:p-8">
       <p class="text-sm text-amber-800 leading-relaxed">
-        Product availability, export eligibility, prescription classification, registration requirements, licensing requirements and destination-country rules may vary by product, formulation, strength, manufacturer and destination, and can change without notice — DGFT can move any formulation from "Free" to "Restricted" overnight. Content on this website is provided for sourcing and informational purposes and does not constitute legal, regulatory or medical advice. Verify current requirements with the relevant Indian and destination-country authorities before shipment, and engage a qualified regulatory consultant and customs broker before your first consignment. See our full <a href="/disclaimer/" class="underline font-medium">Disclaimer</a>.
+        This page is general information, not legal or regulatory advice. Rules vary by product and destination and can change. Confirm current requirements with the relevant authorities before shipment. See our full <a href="/disclaimer/" class="underline font-medium">Disclaimer</a>.
       </p>
     </div>
 </div>
@@ -232,7 +125,7 @@ const exportStatuses = [
   </section>
 
   <CTASection
-    heading="Questions About a Specific Product's Compliance Status?"
+    heading="Need Documents for a Product?"
     primaryLabel="Ask Our Team"
     primaryHref="/contact/"
     secondaryLabel="Browse the Glossary"
