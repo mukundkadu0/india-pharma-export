@@ -5,14 +5,14 @@ export const prerender = false;
 // All secrets are server-side only. If they are unset the endpoint reports that
 // it is unconfigured and the browser falls back to the existing form service,
 // so a lead is never silently dropped.
-const AIRTABLE_TOKEN = import.meta.env.AIRTABLE_TOKEN;
-const AIRTABLE_BASE = import.meta.env.AIRTABLE_BASE;
-const AIRTABLE_TABLE = import.meta.env.AIRTABLE_TABLE;
-const RESEND_KEY = import.meta.env.RESEND_API_KEY;
-const SALES_EMAIL = import.meta.env.SALES_EMAIL;
-const FROM_EMAIL = import.meta.env.FROM_EMAIL;
-const REPLY_TO_EMAIL = import.meta.env.REPLY_TO_EMAIL;
-const TURNSTILE_SECRET = import.meta.env.TURNSTILE_SECRET;
+const AIRTABLE_TOKEN = process.env.AIRTABLE_TOKEN;
+const AIRTABLE_BASE = process.env.AIRTABLE_BASE;
+const AIRTABLE_TABLE = process.env.AIRTABLE_TABLE;
+const RESEND_KEY = process.env.RESEND_API_KEY;
+const SALES_EMAIL = process.env.SALES_EMAIL;
+const FROM_EMAIL = process.env.FROM_EMAIL;
+const REPLY_TO_EMAIL = process.env.REPLY_TO_EMAIL;
+const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET;
 
 const MAX_FIELD = 2000;
 const RATE_LIMIT = 5;

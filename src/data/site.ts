@@ -30,4 +30,5 @@ export const legalNav = [
   { label: 'Privacy Policy', href: '/privacy/' },
   { label: 'Terms of Use', href: '/terms/' },
   { label: 'Disclaimer', href: '/disclaimer/' },
+  { label: 'Image credits', href: '/image-credits/' },
 ];

@@ -12,11 +12,9 @@ export async function getStaticPaths() {
 }
 
 const { resource } = Astro.props;
-const allProducts = (await getCollection('products')).map((p) => p.data);
 const allMarkets = (await getCollection('markets')).map((m) => m.data);
 const allGlossary = (await getCollection('glossary')).map((g) => g.data);
 
-const relatedProducts = (resource.relatedProducts ?? []).map((id: string) => allProducts.find((p) => p.id === id)).filter(Boolean);
 const relatedMarkets = (resource.relatedMarkets ?? []).map((id: string) => allMarkets.find((m) => m.id === id)).filter(Boolean);
 const relatedGlossary = (resource.relatedGlossary ?? []).map((id: string) => allGlossary.find((g) => g.id === id)).filter(Boolean);
 
@@ -92,21 +90,6 @@ const articleJsonLd = {
       </div>
     )}
   </article>
-
-  {relatedProducts.length > 0 && (
-    <section class="bg-slate-50 border-t border-slate-100">
-      <div class="container-page py-14">
-        <h2 class="font-display text-2xl text-[color:var(--color-navy)] mb-6">Related Products</h2>
-        <div class="flex flex-wrap gap-3">
-          {relatedProducts.map((p: any) => (
-            <a href={`/products/${p.id}/`} class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 hover:border-[color:var(--color-blue)]">
-              {p.name} <Icon name="arrow-right" class="w-3.5 h-3.5" />
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   <CTASection heading="Have a Sourcing Question?" primaryLabel="Request a Quote" primaryHref="/request-quote/" secondaryLabel="Read More Resources" secondaryHref="/resources/" />
 </BaseLayout>

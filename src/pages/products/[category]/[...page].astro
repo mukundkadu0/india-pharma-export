@@ -1,0 +1,47 @@
+---
+import type { GetStaticPathsOptions, Page } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ProductRow from '../../../components/ProductRow.astro';
+import { categoryGroups } from '../../../data/taxonomy';
+import { PAGE_SIZE, categoryPageUrl, productsByCategory } from '../../../lib/catalogue';
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const products = await productsByCategory();
+  return categoryGroups.flatMap((c) =>
+    paginate(products.get(c.id) ?? [], { params: { category: c.id }, props: { category: c }, pageSize: PAGE_SIZE }),
+  );
+}
+
+type Product = Awaited<ReturnType<typeof productsByCategory>> extends Map<string, (infer P)[]> ? P : never;
+const { category, page } = Astro.props as { category: (typeof categoryGroups)[number]; page: Page<Product> };
+const { currentPage, lastPage, total } = page;
+const suffix = currentPage > 1 ? ` (page ${currentPage})` : '';
+---
+
+<BaseLayout
+  title={`${category.name} from India${suffix}`}
+  description={`${category.shortDescription} ${total.toLocaleString('en-US')} products listed; price on request.${suffix}`}
+>
+  <div class="container-page pt-6">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Products', href: '/products/' }, { label: category.name }]} />
+  </div>
+
+  <section class="container-page pt-6 pb-20">
+    <h1 class="section-title">{category.name}</h1>
+    <p class="section-lead mt-2">{category.shortDescription} Price on request.</p>
+    <p class="mt-2 text-sm text-slate-500">{total.toLocaleString('en-US')} products · page {currentPage} of {lastPage}</p>
+
+    <ul class="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+      {page.data.map((p) => <ProductRow {...p} />)}
+    </ul>
+
+    {lastPage > 1 && (
+      <nav aria-label="Pages" class="mt-8 flex flex-wrap justify-center gap-2">
+        {Array.from({ length: lastPage }, (_, i) => i + 1).map((n) => (
+          <a href={categoryPageUrl(category.id, n)} class:list={['chip', { '!bg-[color:var(--color-navy)] !text-white': n === currentPage }]} aria-current={n === currentPage ? 'page' : undefined}>{n}</a>
+        ))}
+      </nav>
+    )}
+  </section>
+</BaseLayout>

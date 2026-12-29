@@ -3,13 +3,10 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Badge from '../../components/Badge.astro';
-import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
-import ProductCard from '../../components/ProductCard.astro';
 import Accordion from '../../components/Accordion.astro';
 import CTASection from '../../components/CTASection.astro';
 import MarketAuthorities from '../../components/MarketAuthorities.astro';
-import { getCategoryGroup } from '../../data/taxonomy';
 
 export async function getStaticPaths() {
   const markets = await getCollection('markets');
@@ -18,8 +15,6 @@ export async function getStaticPaths() {
 
 const { market } = Astro.props;
 const allMarkets = (await getCollection('markets')).map((m) => m.data);
-const allProducts = (await getCollection('products')).map((p) => p.data);
-const relevantProducts = allProducts.filter((p) => p.marketRegions.includes(market.id)).slice(0, 6);
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -51,106 +46,86 @@ const faqJsonLd = {
         ))}
       </ul>
     </div>
-    <div class="mt-5">
-      <p class="text-sm font-semibold text-[color:var(--color-navy)]">Product sourcing categories</p>
-      <ul class="mt-2 flex flex-wrap gap-2">
-        {market.categories.map((id: string) => {
-          const cid = id === 'medical-devices' ? 'devices' : id; // markets.json spells this one differently from the taxonomy
-          const g = getCategoryGroup(cid);
-          return <li>{g ? <a href={`/products/${g.id}/`} class="chip hover:border-[color:var(--color-teal)]">{g.name}</a> : <span class="chip">{id}</span>}</li>;
-        })}
-      </ul>
-    </div>
   </section>
 
-  <section class="container-page pb-14 grid lg:grid-cols-3 gap-10">
-    <div class="lg:col-span-2 space-y-10">
-      <div>
-        <h2 class="font-display text-xl text-[color:var(--color-navy)] mb-3">What Sells in This Market</h2>
-        <div class="flex flex-wrap gap-2">
+  <section class="container-page pb-14">
+    <div class="max-w-3xl border-b border-slate-200">
+<details class="drop" open>
+<summary>What sells here</summary>
+<div>
+<div class="flex flex-wrap gap-2">
           {market.whatSells.map((s: string) => <span class="text-xs px-3 py-1.5 rounded-full bg-[color:var(--color-blue-light)] text-[color:var(--color-navy)]">{s}</span>)}
         </div>
-      </div>
-
-      <div>
-        <h2 class="font-display text-xl text-[color:var(--color-navy)] mb-3">Regulatory Pathway</h2>
-        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+</div>
+</details>
+<details class="drop">
+<summary>How registration works</summary>
+<div>
+<div class="grid sm:grid-cols-2 gap-4 text-sm">
           <div class="rounded-xl border border-slate-200 p-4"><p class="text-slate-500 text-xs mb-1">Pathway</p><p class="text-slate-700">{market.pathway}</p></div>
           <div class="rounded-xl border border-slate-200 p-4"><p class="text-slate-500 text-xs mb-1">Plant Requirement</p><p class="text-slate-700">{market.plantRequirement}</p></div>
           <div class="rounded-xl border border-slate-200 p-4"><p class="text-slate-500 text-xs mb-1">Timeline</p><p class="text-slate-700">{market.timeline}</p></div>
           <div class="rounded-xl border border-slate-200 p-4"><p class="text-slate-500 text-xs mb-1">Barrier to Entry</p><p class="text-slate-700">{market.barrierToEntry}</p></div>
         </div>
-      </div>
-
-      <div>
-        <h2 class="font-display text-xl text-[color:var(--color-navy)] mb-3">Regulatory Considerations</h2>
-        <ul class="space-y-2">
+</div>
+</details>
+<details class="drop">
+<summary>Things to check</summary>
+<div>
+<ul class="space-y-2">
           {market.regulatoryConsiderations.map((r: string) => (
             <li class="flex items-start gap-2 text-sm text-slate-600">
               <Icon name="check-circle" class="w-4.5 h-4.5 text-[color:var(--color-success)] mt-0.5 shrink-0" /> <span>{r}</span>
             </li>
           ))}
         </ul>
-      </div>
-
-      <div>
-        <h2 class="font-display text-xl text-[color:var(--color-navy)] mb-3">Documentation</h2>
-        <ul class="grid sm:grid-cols-2 gap-2">
+</div>
+</details>
+<details class="drop">
+<summary>Documents</summary>
+<div>
+<ul class="grid sm:grid-cols-2 gap-2">
           {market.documents.map((d: string) => (
             <li class="flex items-center gap-2 text-sm text-slate-600 rounded-lg bg-slate-50 px-3 py-2">
               <Icon name="document" class="w-4 h-4 text-slate-500 shrink-0" /> {d}
             </li>
           ))}
         </ul>
-      </div>
-
-      <MarketAuthorities marketId={market.id} countries={market.countries} />
-
-      <div>
-        <h2 class="font-display text-xl text-[color:var(--color-navy)] mb-3">Market Opportunity</h2>
-        <p class="text-slate-600 leading-relaxed">{market.opportunity}</p>
-      </div>
-
-      <div>
-        <h2 class="font-display text-xl text-[color:var(--color-navy)] mb-3">Frequently Asked Questions</h2>
-        <Accordion items={market.faqs.map((f: { q: string; a: string }) => ({ question: f.q, answer: f.a }))} idPrefix={`market-${market.id}`} />
-      </div>
+</div>
+</details>
+<details class="drop">
+<summary>Official regulators</summary>
+<div>
+<MarketAuthorities marketId={market.id} countries={market.countries} />
+</div>
+</details>
+<details class="drop">
+<summary>Market opportunity</summary>
+<div>
+<p class="text-slate-600 leading-relaxed">{market.opportunity}</p>
+</div>
+</details>
+<details class="drop">
+<summary>Questions</summary>
+<div>
+<Accordion items={market.faqs.map((f: { q: string; a: string }) => ({ question: f.q, answer: f.a }))} idPrefix={`market-${market.id}`} />
+</div>
+</details>
+<details class="drop">
+<summary>Typical buyers</summary>
+<div>
+<ul>{market.buyerTypes.map((b: string) => <li>{b}</li>)}</ul>
+</div>
+</details>
     </div>
-
-    <div>
-      <div class="sticky top-24 space-y-5">
-        <div>
-          <h3 class="font-semibold text-[color:var(--color-navy)] mb-2">Typical Buyer Types</h3>
-          <ul class="space-y-1.5">
-            {market.buyerTypes.map((b: string) => (
-              <li class="text-sm text-slate-600 flex items-center gap-2"><Icon name="user-group" class="w-4 h-4 text-slate-500" /> {b}</li>
-            ))}
-          </ul>
-        </div>
-        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5 text-sm text-amber-800 leading-relaxed">
-          Requirements vary by product and destination. This page describes the general market landscape, not company-specific sales coverage or a guarantee of registration outcome.
-        </div>
-        <Button href={`/request-quote/?country=${encodeURIComponent(market.countries[0] ?? market.name)}`} size="lg" class="w-full justify-center">Request a Quote for {market.name}</Button>
-        <nav aria-label="Other markets" class="pt-2">
-          <h3 class="font-semibold text-[color:var(--color-navy)] mb-2 text-sm">Other regions</h3>
-          <ul class="flex flex-wrap gap-2">
-            {allMarkets.filter((m) => m.id !== market.id).map((m) => <li><a href={`/markets/${m.id}/`} class="chip hover:border-[color:var(--color-teal)]">{m.name}</a></li>)}
-          </ul>
-        </nav>
-      </div>
-    </div>
+    <p class="mt-4 max-w-3xl text-sm text-slate-500">General guidance only. Requirements vary by product and destination, and registration is not guaranteed.</p>
+    <a href={`/request-quote/?country=${encodeURIComponent(market.countries[0] ?? market.name)}`} class="btn btn-primary btn-lg mt-6">Get a quote for {market.name}</a>
+    <nav aria-label="Other markets" class="mt-8">
+      <ul class="flex flex-wrap gap-2">
+        {allMarkets.filter((m) => m.id !== market.id).map((m) => <li><a href={`/markets/${m.id}/`} class="chip">{m.name}</a></li>)}
+      </ul>
+    </nav>
   </section>
-
-  {relevantProducts.length > 0 && (
-    <section class="bg-slate-50 border-t border-slate-100">
-      <div class="container-page py-14">
-        <h2 class="font-display text-2xl text-[color:var(--color-navy)] mb-6">Related Products for This Market</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {relevantProducts.map((p) => <ProductCard {...p} />)}
-        </div>
-      </div>
-    </section>
-  )}
 
   <CTASection
     heading={`Ready to Source for ${market.name}?`}

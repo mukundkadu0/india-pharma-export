@@ -18,10 +18,9 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
   </div>
 
   <section class="container-page pt-6 pb-10">
-    <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[color:var(--color-accent-dark)] mb-3">RFQ list</p>
     <h1 class="font-display text-3xl sm:text-4xl text-[color:var(--color-navy)] max-w-2xl">Submit a multi-product RFQ</h1>
     <p class="mt-3 text-slate-600 max-w-2xl">
-      Add products from the catalogue with "Add to RFQ list," then submit one procurement request covering everything below — designed for B2B sourcing, not a shopping checkout.
+      Add products from the catalogue with "Add to quote list," then submit one procurement request covering everything below — designed for B2B sourcing, not a shopping checkout.
     </p>
   </section>
 
@@ -30,7 +29,7 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
       <h2 class="font-semibold text-[color:var(--color-navy)] mb-4">Your Products</h2>
       <div id="inquiry-items" class="space-y-3"></div>
       <p id="inquiry-empty" class="hidden text-sm text-slate-500 rounded-xl border border-dashed border-slate-300 p-6 text-center">
-        Your RFQ list is empty. Browse the <a href="/products/" class="text-[color:var(--color-blue)] underline">product catalogue</a> and select "Add to RFQ list" on any product.
+        Your quote list is empty. Browse the <a href="/products/" class="text-[color:var(--color-blue)] underline">product catalogue</a> and select "Add to quote list" on any product.
       </p>
       <button id="clear-inquiry" type="button" class="hidden mt-3 text-xs text-slate-500 hover:text-[color:var(--color-error)]">Clear all</button>
     </div>
@@ -178,7 +177,7 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
     const list = readList();
     if (list.length === 0) {
       if (status) {
-        status.textContent = 'Add at least one product to your RFQ list before submitting.';
+        status.textContent = 'Add at least one product to your quote list before submitting.';
         status.className = 'mt-4 text-sm text-[color:var(--color-error)]';
       }
       return;

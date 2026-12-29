@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
-# API endpoints and the cart are not pages; keep crawlers out of them.
+# API endpoints are not pages; keep crawlers out of them.
 Disallow: /api/
-Disallow: /shop/cart/
 
 Sitemap: https://www.pharmaxports.com/sitemap-index.xml

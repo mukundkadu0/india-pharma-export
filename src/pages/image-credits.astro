@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import credits from '../data/image-credits.json';
+import { imageUrl } from '../lib/product-image';
+---
+
+<BaseLayout title="Image Credits" description="Sources, authors and licences of the product photos used on PharmaXports.">
+  <div class="container-page pt-6">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Image credits' }]} />
+  </div>
+  <section class="container-page pt-6 pb-20 max-w-3xl">
+    <h1 class="section-title">Image credits</h1>
+    <p class="section-lead mt-2">Product photos show the type of item, not the exact product, brand or pack. They come from Wikimedia Commons and were resized and padded to a square.</p>
+    <ul class="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+      {credits.map((c) => (
+        <li class="flex items-center gap-4 py-3 text-sm">
+          <img src={imageUrl(c.key)} alt="" width="64" height="64" loading="lazy" class="w-16 h-16 shrink-0 rounded-md object-contain" />
+          <p class="min-w-0 break-words"><a href={c.source} rel="noopener" class="underline">{c.title}</a><br />{c.author} · {c.license}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

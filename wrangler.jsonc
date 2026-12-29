@@ -1,0 +1,13 @@
+{
+  "name": "pharmaxports",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "binding": "ASSETS", "directory": "./dist" },
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "pharmaxports.com", "custom_domain": true },
+    { "pattern": "www.pharmaxports.com", "custom_domain": true }
+  ]
+}

@@ -1,4 +1,4 @@
-﻿---
+---
 import { site } from '../data/site';
 import { buyerTypes } from '../data/taxonomy';
 import { countries } from '../lib/commerce';
@@ -80,12 +80,12 @@ const id = (s: string) => `${idp}-${s}`;
           <legend class="text-base font-bold text-[color:var(--color-navy)] mb-4" tabindex="-1">Step 1 of 3: What do you need?</legend>
           <div class="space-y-5">
             <div>
-              <label for={id('product')} class="label">Product(s) or molecule(s) *</label>
-              <textarea id={id('product')} name="product" rows="2" required class="field" placeholder="e.g. Paracetamol tablets IP 500 mg. For several products, list one per line.">{prefillProduct}</textarea>
+              <label for={id('product')} class="label">Product(s) *</label>
+              <textarea id={id('product')} name="product" rows="2" required class="field" placeholder="e.g. Sodium chloride AR, 500 g. For several products, list one per line.">{prefillProduct}</textarea>
               <div id={id('rfq-list')} hidden class="mt-2 text-sm">
-                <button type="button" id={id('use-list')} class="font-semibold text-[color:var(--color-teal-dark)] underline">Use my RFQ list (<span id={id('list-count')}>0</span> products)</button>
+                <button type="button" id={id('use-list')} class="font-semibold text-[color:var(--color-teal-dark)] underline">Use my quote list (<span id={id('list-count')}>0</span> products)</button>
               </div>
-              <p class="mt-1 text-xs text-slate-500">Many products? Add them from the <a href="/products/" class="underline">catalogue</a> to your <a href="/inquiry/" class="underline">RFQ list</a>, or attach a list in step 3.</p>
+              <p class="mt-1 text-xs text-slate-500">Many products? Add them from the <a href="/products/" class="underline">catalogue</a> to your <a href="/inquiry/" class="underline">quote list</a>, or attach a list in step 3.</p>
             </div>
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
@@ -94,7 +94,7 @@ const id = (s: string) => `${idp}-${s}`;
               </div>
               <div>
                 <label for={id('quantity')} class="label">Estimated quantity *</label>
-                <input id={id('quantity')} name="quantity" type="text" required placeholder="e.g. 100,000 tablets per month" class="field" />
+                <input id={id('quantity')} name="quantity" type="text" required placeholder="e.g. 200 packs per month" class="field" />
               </div>
             </div>
           </div>
@@ -266,7 +266,7 @@ const id = (s: string) => `${idp}-${s}`;
       if (buyerSel && wantBuyer) { const o = Array.from(buyerSel.options).find((x) => x.value === wantBuyer); if (o) buyerSel.value = o.value; }
     }
 
-    // ---- the RFQ list (multi-product): offered in step 1 whenever it has items
+    // ---- the quote list (multi-product): offered in step 1 whenever it has items
     function refreshRfqList() {
       if (kind !== 'buyer') return;
       try {
@@ -278,7 +278,7 @@ const id = (s: string) => `${idp}-${s}`;
           const btn = el<HTMLButtonElement>('use-list');
           if (btn) btn.onclick = () => { const p = el<HTMLTextAreaElement>('product'); if (p) p.value = list.map((i) => i.name).join('\n'); };
         } else box?.setAttribute('hidden', '');
-      } catch { /* RFQ list unavailable: the visitor can type products instead */ }
+      } catch { /* quote list unavailable: the visitor can type products instead */ }
     }
     refreshRfqList();
 

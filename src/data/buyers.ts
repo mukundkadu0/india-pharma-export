@@ -12,7 +12,6 @@ export interface BuyerSegment {
   headline: string;
   intro: string;
   sources: string[];       // what they can source
-  categories: string[];    // category ids from taxonomy.ts
   flow: { title: string; text: string }[]; // 3 steps, specific to the segment
   submit: string[];        // what to include in the enquiry
   documents: string[];     // documentation commonly requested (available on request, per product)
@@ -30,7 +29,6 @@ export const buyerSegments: BuyerSegment[] = [
     headline: 'Pharmaceutical sourcing for licensed importers',
     intro: 'You hold the import authorisation and carry the registration file. We help you find Indian manufacturing partners for the products on that file, and we line up the documents your authority will ask for.',
     sources: ['Finished formulations for registered or registrable products', 'Active pharmaceutical ingredients for local formulators', 'Medical devices and consumables', 'Nutraceutical and AYUSH lines where your market permits them'],
-    categories: ['formulations', 'apis', 'devices', 'nutraceuticals'],
     flow: [
       { title: 'Share the registration position', text: 'Tell us which products are already registered in your country and which are not. It decides which manufacturers are worth approaching.' },
       { title: 'Partner and product match', text: 'We approach manufacturing partners whose facilities and dossiers fit the product and your authority.' },
@@ -49,7 +47,6 @@ export const buyerSegments: BuyerSegment[] = [
     headline: 'Supply lines for pharmaceutical distributors',
     intro: 'Distributors need steady supply across a portfolio, not a single deal. Send the whole range you want to cover and we work out which lines can be sourced together.',
     sources: ['Multi-product formulation portfolios', 'Packaging adapted to your market and language needs', 'OTC and nutraceutical lines for pharmacy channels', 'Repeat-order supply on agreed schedules'],
-    categories: ['formulations', 'nutraceuticals', 'ayush', 'devices'],
     flow: [
       { title: 'Send the portfolio', text: 'Upload an Excel or PDF list of the molecules, strengths and pack sizes you distribute or want to add.' },
       { title: 'Consolidated sourcing', text: 'We group lines by manufacturing partner to reduce the number of shipments and suppliers you manage.' },
@@ -68,7 +65,6 @@ export const buyerSegments: BuyerSegment[] = [
     headline: 'Volume sourcing for pharmaceutical wholesalers',
     intro: 'Wholesalers compete on availability, price per pack and reliability. Tell us your fast-moving lines and target pack prices and we start from those.',
     sources: ['High-turnover generic formulations', 'Standard commodity pack sizes', 'OTC analgesics, vitamins and digestive lines', 'Bulk and institutional pack formats'],
-    categories: ['formulations', 'nutraceuticals', 'hospital'],
     flow: [
       { title: 'List the fast movers', text: 'Give us the lines you reorder most and the pack sizes your customers buy.' },
       { title: 'Price-benchmarked options', text: 'We request quotations from more than one partner where the product allows it and compare them against your target.' },
@@ -87,7 +83,6 @@ export const buyerSegments: BuyerSegment[] = [
     headline: 'Institutional supply for hospital procurement teams',
     intro: 'Hospital procurement works from formularies and approved-vendor lists. We help you source the lines on your formulary and the consumables that go with them, in institutional pack formats.',
     sources: ['Injectables, IV fluids and anaesthesia lines', 'Emergency and critical-care formulations', 'Surgical disposables and diagnostic devices', 'Oncology and specialty lines through qualified partners'],
-    categories: ['hospital', 'formulations', 'devices', 'specialty'],
     flow: [
       { title: 'Share the formulary extract', text: 'Send the items you need with strength, form and pack. Mark urgent or tender-linked items.' },
       { title: 'Vendor documentation pack', text: 'Request the manufacturer documents your pharmacy committee and vendor-qualification process require.' },
@@ -106,7 +101,6 @@ export const buyerSegments: BuyerSegment[] = [
     headline: 'Responding to government and tender requirements',
     intro: 'Tenders have fixed specifications, deadlines and documentation rules. Send the tender extract early, so we can confirm which lines can be supplied before the submission date.',
     sources: ['Essential-medicines lists and national formulary items', 'Programme supplies: antimalarials, antiretrovirals, antibiotics', 'Medical devices and diagnostics listed in tender schedules', 'Bulk institutional packs'],
-    categories: ['formulations', 'hospital', 'devices', 'biologicals'],
     flow: [
       { title: 'Send the tender extract', text: 'Include the schedule, specifications, quantities, delivery terms and closing date.' },
       { title: 'Eligibility check', text: 'We check which lines can be supplied by manufacturing partners against the tender specification and documentation rules.' },
@@ -126,7 +120,6 @@ export const buyerSegments: BuyerSegment[] = [
     headline: 'Sourcing for NGOs and donor-funded programmes',
     intro: 'Donor-funded procurement carries its own quality-assurance conditions. Tell us which donor rules apply and we check supply against them before quoting.',
     sources: ['Essential medicines for programme use', 'Antimalarial, antiretroviral and anti-infective lines', 'Nutritional and supplementary products', 'Basic medical devices and consumables'],
-    categories: ['formulations', 'nutraceuticals', 'devices', 'biologicals'],
     flow: [
       { title: 'State the programme rules', text: 'Tell us the donor, any quality-assurance policy, and whether WHO-prequalified or stringent-authority-approved sources are mandatory.' },
       { title: 'Compliant-source check', text: 'We screen manufacturing partners against those rules and drop the ones that do not qualify.' },
@@ -145,7 +138,6 @@ export const buyerSegments: BuyerSegment[] = [
     headline: 'API and intermediate sourcing for formulators',
     intro: 'Formulators need consistent specifications and a traceable supply chain. Send the pharmacopoeial grade and the documents your own regulator will ask you to hold.',
     sources: ['Active pharmaceutical ingredients by pharmacopoeial grade', 'Selected intermediates and excipients', 'Multiple-source options for supply-chain resilience'],
-    categories: ['apis'],
     flow: [
       { title: 'Specify the grade', text: 'Give the API, pharmacopoeia (IP, BP, USP, Ph. Eur.) and any particle-size or impurity requirements.' },
       { title: 'Qualified-supplier screening', text: 'We screen producers for the documentation that your regulatory filing needs.' },
@@ -164,7 +156,6 @@ export const buyerSegments: BuyerSegment[] = [
     headline: 'Private-label and range sourcing for pharmacy chains',
     intro: 'A pharmacy chain buys across a range and often under its own label. Tell us the range and the branding requirement and we start from there.',
     sources: ['OTC and nutraceutical ranges', 'Private-label packs where the manufacturing partner offers them', 'Prescription generics, supplied against your licence', 'AYUSH and wellness lines where your market permits them'],
-    categories: ['nutraceuticals', 'formulations', 'ayush'],
     flow: [
       { title: 'Define range and label', text: 'List the products and say whether you need your own branding and local-language artwork.' },
       { title: 'Artwork and compliance check', text: 'Labelling must meet your country’s rules; we check artwork requirements with the manufacturing partner.' },

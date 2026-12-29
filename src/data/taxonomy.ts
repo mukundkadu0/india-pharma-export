@@ -1,119 +1,47 @@
 export const categoryGroups = [
   {
-    id: 'formulations',
-    name: 'Formulations',
-    shortDescription: 'Tablets, capsules, injectables and other finished dosage forms.',
-    icon: 'tablet',
-  },
-  {
-    id: 'apis',
-    name: 'APIs',
-    shortDescription: 'Active pharmaceutical ingredients for international manufacturers and formulators.',
+    id: 'lab-chemicals',
+    name: 'Lab Chemicals',
+    shortDescription: 'Reagents, solvents, stains, indicators and fine chemicals.',
     icon: 'flask',
+    image: 'chemical',
   },
   {
-    id: 'biologicals',
-    name: 'Biologicals & Vaccines',
-    shortDescription: 'Vaccines, immunoglobulins and biologics supplied through qualified manufacturing partners.',
-    icon: 'vial',
-  },
-  {
-    id: 'devices',
-    name: 'Medical Devices',
-    shortDescription: 'Surgical disposables, diagnostics and institutional medical devices.',
-    icon: 'device',
-  },
-  {
-    id: 'ayush',
-    name: 'AYUSH',
-    shortDescription: "India's traditional herbal and homeopathic categories for eligible markets.",
+    id: 'culture-media',
+    name: 'Culture Media',
+    shortDescription: 'Dehydrated culture media for microbiology work.',
     icon: 'leaf',
+    image: 'media',
   },
   {
-    id: 'nutraceuticals',
-    name: 'Nutraceuticals / OTC',
-    shortDescription: 'Vitamins, supplements and general-sale wellness products.',
-    icon: 'capsule',
+    id: 'diagnostics',
+    name: 'Diagnostics',
+    shortDescription: 'Rapid tests, serology, clinical chemistry reagents and testing kits.',
+    icon: 'vial',
+    image: 'rapid-test',
   },
   {
-    id: 'specialty',
-    name: 'Specialty Pharma',
-    shortDescription: 'Oncology, immunology, rheumatology and rare-disease biologics.',
+    id: 'labware',
+    name: 'Labware & Plasticware',
+    shortDescription: 'Bottles, tubes, tips, racks, glassware and other lab consumables.',
     icon: 'target',
+    image: 'beaker',
   },
   {
-    id: 'hospital',
-    name: 'Hospital / Institutional',
-    shortDescription: 'Anaesthesia, emergency care, IV fluids and other institutional-tender supplies.',
+    id: 'lab-equipment',
+    name: 'Lab Equipment',
+    shortDescription: 'Pipettes, dispensers, shakers, stirrers and electrophoresis systems.',
+    icon: 'device',
+    image: 'stirrer',
+  },
+  {
+    id: 'medical-consumables',
+    name: 'Medical Consumables',
+    shortDescription: 'Face masks, lancets, tourniquets and gynaecological items.',
     icon: 'hospital',
+    image: 'mask',
   },
 ] as const;
-
-export type CategoryGroupId = (typeof categoryGroups)[number]['id'];
-
-export function getCategoryGroup(id: string) {
-  return categoryGroups.find((c) => c.id === id);
-}
-
-export const exportStatusMeta = {
-  free: {
-    label: 'Freely Exportable',
-    shortLabel: 'Free',
-    className: 'bg-[color:var(--color-success)]/10 text-[color:var(--color-success)] border-[color:var(--color-success)]/30',
-    description: 'Exportable under a wholesale drug licence and RCMC for standard approved formulations. No CDSCO Export NOC needed.',
-  },
-  noc: {
-    label: 'NOC / Conditional',
-    shortLabel: 'NOC',
-    className: 'bg-[color:var(--color-warning)]/10 text-[color:var(--color-warning)] border-[color:var(--color-warning)]/30',
-    description: 'Requires a CDSCO Export NOC, a sector permission, or is subject to periodic DGFT quantity restrictions.',
-  },
-  controlled: {
-    label: 'Controlled',
-    shortLabel: 'Controlled',
-    className: 'bg-[color:var(--color-error)]/10 text-[color:var(--color-error)] border-[color:var(--color-error)]/30',
-    description: 'NDPS or psychotropic. Narcotics Commissioner authorisation and destination-specific clearance required.',
-  },
-  prohibited: {
-    label: 'Prohibited',
-    shortLabel: 'Prohibited',
-    className: 'bg-[color:var(--color-error)]/20 text-[color:var(--color-error)] border-[color:var(--color-error)]/40',
-    description: 'Cannot be exported, or only under exceptional case-by-case central government permission.',
-  },
-} as const;
-
-export const prescriptionStatusMeta = {
-  otc: {
-    label: 'OTC — No Prescription',
-    shortLabel: 'OTC',
-    className: 'bg-[color:var(--color-success)]/10 text-[color:var(--color-success)] border-[color:var(--color-success)]/30',
-  },
-  rx: {
-    label: 'Schedule H — Prescription Only',
-    shortLabel: 'Rx',
-    className: 'bg-slate-500/10 text-slate-600 border-slate-400/30',
-  },
-  h1: {
-    label: 'Schedule H1 — Prescription + Register',
-    shortLabel: 'H1',
-    className: 'bg-[color:var(--color-warning)]/10 text-[color:var(--color-warning)] border-[color:var(--color-warning)]/30',
-  },
-  x: {
-    label: 'Schedule X / NDPS — Special Licence',
-    shortLabel: 'Schedule X',
-    className: 'bg-[color:var(--color-error)]/10 text-[color:var(--color-error)] border-[color:var(--color-error)]/30',
-  },
-  mixed: {
-    label: 'Mixed — Varies by Molecule',
-    shortLabel: 'Mixed',
-    className: 'bg-slate-500/10 text-slate-600 border-slate-400/30',
-  },
-  hospital: {
-    label: 'Hospital / Professional Use',
-    shortLabel: 'Hospital Use',
-    className: 'bg-[color:var(--color-blue)]/10 text-[color:var(--color-blue)] border-[color:var(--color-blue)]/30',
-  },
-} as const;
 
 export const marketSkyline: Record<string, 'us' | 'eu' | 'africa' | 'latam' | 'cis' | 'middle-east' | 'sea'> = {
   'united-states': 'us',
@@ -123,16 +51,6 @@ export const marketSkyline: Record<string, 'us' | 'eu' | 'africa' | 'latam' | 'c
   'cis-russia': 'cis',
   'middle-east': 'middle-east',
   'southeast-asia': 'sea',
-};
-
-export const marketMeta: Record<string, { flagLabel: string }> = {
-  'united-states': { flagLabel: 'US' },
-  'europe-uk': { flagLabel: 'EU/UK' },
-  africa: { flagLabel: 'Africa' },
-  'latin-america': { flagLabel: 'LatAm' },
-  'cis-russia': { flagLabel: 'CIS' },
-  'middle-east': { flagLabel: 'Middle East' },
-  'southeast-asia': { flagLabel: 'SE Asia' },
 };
 
 export const buyerTypes = [

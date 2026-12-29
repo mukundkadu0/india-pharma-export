@@ -1,0 +1,46 @@
+---
+import { imageUrl, productImage } from '../lib/product-image';
+
+interface Props {
+  id: string;
+  name: string;
+  category: string;
+  group: string;
+  cas?: string;
+  hsn?: string;
+  gst?: string;
+  grade?: string;
+  variants: { pack: string; code: string }[];
+}
+const { id, name, group, cas, hsn, gst, grade, variants } = Astro.props;
+const facts = [
+  ['CAS', cas],
+  ['Grade', grade],
+  ['HSN', hsn],
+  ['GST', gst],
+].filter(([, value]) => value);
+---
+
+<li id={id} class="scroll-mt-24 flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-4 py-4 target:bg-[color:var(--color-blue-light)]">
+  <img src={imageUrl(productImage(Astro.props))} alt="" width="96" height="96" loading="lazy" decoding="async" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg border border-slate-200 bg-white object-contain" />
+  <div class="flex-1 min-w-0">
+    <h2 class="text-base font-bold text-[color:var(--color-navy)] break-words">{name}</h2>
+    <p class="text-sm text-slate-500">{group}</p>
+    {facts.length > 0 && (
+      <dl class="mt-1 flex flex-wrap gap-x-4 text-sm text-slate-600">
+        {facts.map(([label, value]) => <div class="flex gap-1"><dt class="font-semibold">{label}:</dt><dd>{value}</dd></div>)}
+      </dl>
+    )}
+    {variants.length > 0 && (
+      <ul class="mt-2 flex flex-wrap gap-1.5 text-xs text-slate-700">
+        {variants.map((v) => (
+          <li class="rounded-md bg-slate-100 px-2 py-1">{[v.pack, v.code && `Cat. ${v.code}`].filter(Boolean).join(' · ')}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+  <div class="flex gap-2 w-full sm:w-auto sm:shrink-0">
+    <button type="button" class="add-to-inquiry btn btn-outline btn-sm" data-id={id} data-name={name}>Add to quote list</button>
+    <button type="button" class="open-bulk-rfq btn btn-primary btn-sm" data-product={name}>Get a quote</button>
+  </div>
+</li>
