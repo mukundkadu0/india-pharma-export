@@ -1,0 +1,17 @@
+---
+import { COUNTRY_NAMES } from '../data/countries';
+
+interface Props {
+  name?: string;
+  id?: string;
+  value?: string;
+  required?: boolean;
+  autocomplete?: string;
+}
+const { name = 'country', id, value = '', required = false, autocomplete = 'country-name' } = Astro.props;
+---
+
+<select class="field" name={name} id={id} required={required} autocomplete={autocomplete}>
+  <option value="">Select a country</option>
+  {COUNTRY_NAMES.map((country) => <option selected={country === value}>{country}</option>)}
+</select>

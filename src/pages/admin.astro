@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { currentUser, db, field, roleLabel, type User } from '../lib/auth';
+import { hashPassword, randomPassword } from '../lib/password.js';
+import { formatAddress } from '../lib/profile';
+
+export const prerender = false;
+
+const admin = await currentUser(Astro);
+if (!admin) return Astro.redirect('/login/');
+if (admin.role !== 'admin') return new Response('Forbidden', { status: 403 });
+
+let reset: { email: string; password: string } | null = null;
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const id = Number(field(form, 'id'));
+  const action = field(form, 'action');
+  // `role != 'admin'`: admin accounts are managed only by scripts/create-admin.mjs.
+  if (action === 'approve' || action === 'suspend') {
+    await db()`UPDATE users SET status = ${action === 'approve' ? 'active' : 'suspended'} WHERE id = ${id} AND role != 'admin'`;
+    return Astro.redirect('/admin/', 303);
+  }
+  if (action === 'reset') {
+    const password = randomPassword();
+    const [row] = (await db()`UPDATE users SET password_hash = ${await hashPassword(password)}, session_version = session_version + 1
+      WHERE id = ${id} AND role != 'admin' RETURNING email`) as { email: string }[];
+    if (row) reset = { email: row.email, password };
+  }
+}
+
+const users = (await db()`SELECT * FROM users WHERE role != 'admin' ORDER BY status != 'pending', created_at DESC`) as User[];
+const pending = users.filter((u) => u.status === 'pending').length;
+---
+
+<BaseLayout title="Admin" description="Manage PharmaXports accounts." noindex hideMobileCta>
+  <section class="container-page py-12">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h1 class="section-title">Accounts</h1>
+      <div class="flex gap-2">
+        <a href="/admin/leads/" class="btn btn-primary btn-sm">Leads</a>
+        <a href="/account/" class="btn btn-outline btn-sm">My account</a>
+        <form method="post" action="/logout/"><button type="submit" class="btn btn-ghost btn-sm">Log out</button></form>
+      </div>
+    </div>
+    <p class="section-lead mt-2">{users.length} registered, {pending} waiting for approval.</p>
+    {reset && <p role="status" class="card mt-4 p-4 text-sm break-words">Temporary password for {reset.email}: <code class="font-mono font-bold">{reset.password}</code>. It is shown only once.</p>}
+
+    {users.length === 0 ? (
+      <p class="state-empty mt-6">No accounts yet.</p>
+    ) : (
+      <div class="card mt-6 overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead>
+            <tr class="border-b border-slate-200">{['Organisation', 'Contact', 'Type', 'Status', 'Actions'].map((h) => <th scope="col" class="p-3">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {users.map((u) => (
+              <tr class="border-b border-slate-100 align-top">
+                <td class="p-3 font-semibold">{u.organisation}
+                  <div class="font-normal text-slate-500">{formatAddress(u.address, u.city, u.state, u.postal_code, u.country)}</div>
+                  {u.shipping_address && <div class="font-normal text-slate-500">Ship to: {formatAddress(u.shipping_address, u.shipping_city, u.shipping_state, u.shipping_postal_code, u.shipping_country)}</div>}
+                  {u.tax_id && <div class="font-normal text-slate-500">Tax ID: {u.tax_id}</div>}
+                </td>
+                <td class="p-3">{u.name}<div class="text-slate-500">{u.email}</div><div class="text-slate-500">{u.phone}</div></td>
+                <td class="p-3">{roleLabel(u.role)}</td>
+                <td class="p-3 capitalize">{u.status}</td>
+                <td class="p-3">
+                  <form method="post" class="flex flex-wrap gap-2">
+                    <input type="hidden" name="id" value={u.id} />
+                    {u.status !== 'active' && <button class="btn btn-primary btn-sm" name="action" value="approve">Approve</button>}
+                    {u.status !== 'suspended' && <button class="btn btn-outline btn-sm" name="action" value="suspend">Suspend</button>}
+                    <button class="btn btn-ghost btn-sm" name="action" value="reset">Reset password</button>
+                  </form>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+</BaseLayout>

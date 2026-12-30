@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileFields from '../components/ProfileFields.astro';
+import { ACCOUNT_TYPES, currentUser, db, field, homeFor, passwordField, startSession, tooManyAttempts } from '../lib/auth';
+import { PASSWORD_MAX, PASSWORD_MIN, hashPassword } from '../lib/password.js';
+import { PROFILE_KEYS, profileError, profileFrom, readProfile } from '../lib/profile';
+
+export const prerender = false;
+
+const signedIn = await currentUser(Astro);
+if (signedIn) return Astro.redirect(homeFor(signedIn));
+
+let error = '';
+let role = '';
+let email = '';
+let profile = profileFrom({});
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  role = field(form, 'role');
+  email = field(form, 'email').toLowerCase();
+  profile = readProfile(form);
+  const password = passwordField(form, 'password');
+
+  if (await tooManyAttempts(Astro.clientAddress)) {
+    Astro.response.status = 429;
+    error = 'Too many attempts. Wait a minute and try again.';
+  } else if (!ACCOUNT_TYPES.some((t) => t.value === role)) error = 'Choose an account type.';
+  else if ((error = profileError(profile))) Astro.response.status = 400;
+  else if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) error = 'Enter a valid email.';
+  else if (password.length < PASSWORD_MIN || password.length > PASSWORD_MAX) error = `The password must be ${PASSWORD_MIN} to ${PASSWORD_MAX} characters.`;
+  else {
+    const columns = ['email', 'password_hash', 'role', ...PROFILE_KEYS];
+    const [user] = (await db().query(
+      `INSERT INTO users (${columns.join(', ')}) VALUES (${columns.map((_, i) => `$${i + 1}`).join(', ')}) ON CONFLICT (email) DO NOTHING RETURNING id, session_version`,
+      [email, await hashPassword(password), role, ...PROFILE_KEYS.map((key) => profile[key])],
+    )) as { id: number; session_version: number }[];
+    if (!user) error = 'An account with this email already exists.';
+    else {
+      await startSession(Astro, user);
+      return Astro.redirect('/account/');
+    }
+  }
+}
+---
+
+<BaseLayout title="Register" description="Create a PharmaXports business account for trade buyers, healthcare providers and institutions." noindex hideMobileCta>
+  <section class="container-page py-12 max-w-xl">
+    <h1 class="section-title">Create an account</h1>
+    <p class="section-lead mt-2">For trade buyers, healthcare providers and institutions. We review each account before approving it.</p>
+    {error && <p role="alert" class="mt-4 text-sm text-[color:var(--color-error)]">{error}</p>}
+    <form method="post" class="mt-6 grid gap-4 sm:grid-cols-2">
+      <label class="block sm:col-span-2"><span class="label">Account type</span>
+        <select class="field" name="role" required><option value="">Select account type</option>{ACCOUNT_TYPES.map((t) => <option value={t.value} selected={t.value === role}>{t.label}</option>)}</select>
+      </label>
+      <label class="block"><span class="label">Work email</span><input class="field" type="email" name="email" value={email} autocomplete="username" maxlength="200" required /></label>
+      <label class="block"><span class="label">Password ({PASSWORD_MIN}+ characters)</span><input class="field" type="password" name="password" autocomplete="new-password" minlength={PASSWORD_MIN} maxlength={PASSWORD_MAX} required /></label>
+      <ProfileFields values={profile} />
+      <button type="submit" class="btn btn-primary sm:col-span-2">Register</button>
+    </form>
+    <p class="mt-4 text-sm text-slate-600">Already registered? <a href="/login/" class="underline">Log in</a>. See our <a href="/privacy/" class="underline">privacy policy</a>.</p>
+  </section>
+</BaseLayout>

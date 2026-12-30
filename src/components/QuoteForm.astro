@@ -2,6 +2,7 @@
 import { site } from '../data/site';
 import { buyerTypes } from '../data/taxonomy';
 import { countries } from '../lib/commerce';
+import CountrySelect from './CountrySelect.astro';
 
 // One component for every enquiry entry point: the Request a Quote page, home, product, the
 // bulk-quote modal (variant="modal"), partnership and general contact. The buyer RFQ is a 3-step workflow;
@@ -51,7 +52,6 @@ const id = (s: string) => `${idp}-${s}`;
   data-idp={idp}
   data-variant={variant}
   data-countries={JSON.stringify(countryNames)}
-  data-endpoint={site.formEndpoint}
   data-fallback-email={site.email}
   data-kind={kind}
   class={modal ? 'p-5 sm:p-6' : 'card p-5 sm:p-8'}
@@ -90,7 +90,7 @@ const id = (s: string) => `${idp}-${s}`;
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
                 <label for={id('country')} class="label">Destination country *</label>
-                <input id={id('country')} name="country" type="text" required autocomplete="country-name" class="field" />
+                <CountrySelect id={id('country')} required />
               </div>
               <div>
                 <label for={id('quantity')} class="label">Estimated quantity *</label>
@@ -155,7 +155,7 @@ const id = (s: string) => `${idp}-${s}`;
             <div class="sm:col-span-2">
               <label for={id('file')} class="label">Upload an RFQ or product list (PDF, XLSX, XLS or CSV, up to 4 MB)</label>
               <input id={id('file')} name="attachment" type="file" accept=".pdf,.xlsx,.xls,.csv" aria-describedby={id('file-help')} class={fileClass} />
-              <p id={id('file-help')} class="mt-1 text-xs text-slate-500">Checked on our server before it is accepted. Macro-enabled workbooks are refused. Uploads need email delivery to be configured; if not, you will be told.</p>
+              <p id={id('file-help')} class="mt-1 text-xs text-slate-500">Checked on our server before it is accepted. Macro-enabled workbooks are refused. </p>
             </div>
             <div class="sm:col-span-2"><label for={id('message')} class="label">Additional information</label><textarea id={id('message')} name="message" rows="3" class="field"></textarea></div>
           </div>
@@ -169,7 +169,7 @@ const id = (s: string) => `${idp}-${s}`;
           <div><label for={id('name')} class="label">Full name *</label><input id={id('name')} name="fullName" type="text" required autocomplete="name" class="field" /></div>
           <div><label for={id('company')} class="label">Company name {kind !== 'general' ? '*' : ''}</label><input id={id('company')} name="companyName" type="text" required={kind !== 'general'} autocomplete="organization" class="field" /></div>
           <div><label for={id('email')} class="label">Email *</label><input id={id('email')} name="email" type="email" required autocomplete="email" inputmode="email" class="field" /></div>
-          <div><label for={id('country')} class="label">Country {kind !== 'general' ? '*' : ''}</label><input id={id('country')} name="country" type="text" required={kind !== 'general'} autocomplete="country-name" class="field" /></div>
+          <div><label for={id('country')} class="label">Country {kind !== 'general' ? '*' : ''}</label><CountrySelect id={id('country')} required={kind !== 'general'} /></div>
           {kind === 'partnership' && (
             <div>
               <label for={id('ptype')} class="label">Partnership type *</label>
@@ -204,7 +204,6 @@ const id = (s: string) => `${idp}-${s}`;
       <input id={id('hp')} name="companyWebsite" type="text" tabindex="-1" autocomplete="off" />
     </div>
     <input type="hidden" name="rfq_mode" value={kind === 'buyer' ? 'full' : 'basic'} />
-    <input type="hidden" name="access_key" value={site.formAccessKey} />
     <input type="hidden" name="subject" value={copy.subject} />
     <input type="hidden" name="entry_point" value={modal ? 'bulk_modal' : 'page_form'} />
 
@@ -252,7 +251,13 @@ const id = (s: string) => `${idp}-${s}`;
     let countryNames: Record<string, string> = {};
     try { countryNames = JSON.parse(form.dataset.countries || '{}'); } catch { /* optional convenience only */ }
 
-    const setIf = (s: string, v: string | null) => { const f = el<HTMLInputElement>(s); if (f && v && !f.value) f.value = v.slice(0, 500); };
+    const setIf = (s: string, v: string | null) => {
+      const f = el<HTMLInputElement | HTMLSelectElement>(s);
+      if (!f || !v || f.value) return;
+      // a dropdown keeps its placeholder when the value (e.g. "European Union") is not one of its options
+      if (f instanceof HTMLSelectElement && !Array.from(f.options).some((o) => o.value === v)) return;
+      f.value = v.slice(0, 500);
+    };
     const hasChosenCountry = () => { try { const c = localStorage.getItem('px-country'); return c && c !== 'OTHER' ? countryNames[c] || '' : ''; } catch { return ''; } };
 
     // ---- prefill: the page form reads the URL (?product=&country=&quantity=&buyer=); the modal is prefilled on open
@@ -352,7 +357,7 @@ const id = (s: string) => `${idp}-${s}`;
       if (submitBtn) submitBtn.disabled = true;
       if (status) { status.textContent = 'Sending…'; status.className = 'mt-4 text-sm text-slate-600'; }
 
-      const result = await submitEnquiry(form, kind, form.dataset.endpoint || '');
+      const result = await submitEnquiry(form, kind);
       sending = false;
 
       if (result.ok) {

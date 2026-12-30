@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileFields from '../components/ProfileFields.astro';
+import { currentUser, db, field, passwordField, roleLabel, startSession, tooManyAttempts } from '../lib/auth';
+import { PASSWORD_MAX, PASSWORD_MIN, hashPassword, verifyPassword } from '../lib/password.js';
+import { PROFILE_KEYS, profileError, profileFrom, readProfile } from '../lib/profile';
+
+export const prerender = false;
+
+const user = await currentUser(Astro);
+if (!user) return Astro.redirect('/login/');
+
+let error = '';
+let notice = '';
+let profileMessage = { error: '', notice: '' };
+let profile = profileFrom(user);
+const requireAddress = user.role !== 'admin';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (field(form, 'action') === 'profile') {
+    profile = readProfile(form);
+    profileMessage.error = profileError(profile, requireAddress);
+    if (!profileMessage.error) {
+      await db().query(
+        `UPDATE users SET ${PROFILE_KEYS.map((key, i) => `${key} = $${i + 1}`).join(', ')} WHERE id = $${PROFILE_KEYS.length + 1}`,
+        [...PROFILE_KEYS.map((key) => profile[key]), user.id],
+      );
+      profileMessage.notice = 'Profile saved.';
+    }
+  } else {
+    const current = passwordField(form, 'current');
+    const next = passwordField(form, 'password');
+    if (await tooManyAttempts(Astro.clientAddress)) {
+      Astro.response.status = 429;
+      error = 'Too many attempts. Wait a minute and try again.';
+    } else if (current.length > PASSWORD_MAX || !(await verifyPassword(current, user.password_hash))) error = 'Your current password is wrong.';
+    else if (next.length < PASSWORD_MIN || next.length > PASSWORD_MAX) error = `The new password must be ${PASSWORD_MIN} to ${PASSWORD_MAX} characters.`;
+    else {
+      const session_version = user.session_version + 1;
+      await db()`UPDATE users SET password_hash = ${await hashPassword(next)}, session_version = ${session_version} WHERE id = ${user.id}`;
+      await startSession(Astro, { id: user.id, session_version });
+      notice = 'Password changed. Other devices have been logged out.';
+    }
+  }
+}
+---
+
+<BaseLayout title="My account" description="Your PharmaXports account." noindex hideMobileCta>
+  <section class="container-page py-12 max-w-xl">
+    <h1 class="section-title">My account</h1>
+    {user.status === 'pending' && <p class="card mt-4 p-4 text-sm">Your account is waiting for approval. You can still browse products and request quotes.</p>}
+    <p class="card mt-6 p-4 text-sm break-words"><strong>{roleLabel(user.role)}</strong> · {user.email}<span class="block text-slate-500">Contact us to change your account type or email.</span></p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="/request-quote/" class="btn btn-primary">Request a quote</a>
+      <a href="/products/" class="btn btn-outline">Browse products</a>
+      {user.role === 'admin' && <a href="/admin/" class="btn btn-outline">Manage accounts</a>}
+      <form method="post" action="/logout/"><button type="submit" class="btn btn-ghost">Log out</button></form>
+    </div>
+
+    <h2 class="mt-10 text-xl text-[color:var(--color-navy)]">Edit profile</h2>
+    {profileMessage.error && <p role="alert" class="mt-3 text-sm text-[color:var(--color-error)]">{profileMessage.error}</p>}
+    {profileMessage.notice && <p role="status" class="mt-3 text-sm text-[color:var(--color-success)]">{profileMessage.notice}</p>}
+    <form method="post" class="mt-4 grid gap-4 sm:grid-cols-2">
+      <input type="hidden" name="action" value="profile" />
+      <ProfileFields values={profile} requireAddress={requireAddress} />
+      <button type="submit" class="btn btn-primary sm:col-span-2">Save profile</button>
+    </form>
+
+    <h2 class="mt-10 text-xl text-[color:var(--color-navy)]">Change password</h2>
+    {error && <p role="alert" class="mt-3 text-sm text-[color:var(--color-error)]">{error}</p>}
+    {notice && <p role="status" class="mt-3 text-sm text-[color:var(--color-success)]">{notice}</p>}
+    <form method="post" class="mt-4 space-y-4">
+      <label class="block"><span class="label">Current password</span><input class="field" type="password" name="current" autocomplete="current-password" maxlength={PASSWORD_MAX} required /></label>
+      <label class="block"><span class="label">New password ({PASSWORD_MIN}+ characters)</span><input class="field" type="password" name="password" autocomplete="new-password" minlength={PASSWORD_MIN} maxlength={PASSWORD_MAX} required /></label>
+      <button type="submit" class="btn btn-outline">Change password</button>
+    </form>
+  </section>
+</BaseLayout>

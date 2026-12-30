@@ -5,8 +5,9 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "binding": "ASSETS", "directory": "./dist" },
   "observability": { "enabled": true },
-  // SES sender and enquiry inbox. SES_ACCESS_KEY_ID / SES_SECRET_ACCESS_KEY are Worker secrets.
-  "vars": { "FROM_EMAIL": "PharmaXports Website <website@pharmaxports.com>", "SALES_EMAIL": "info@pharmaxports.com" },
+  // Accounts live in Neon Postgres. DATABASE_URL is a Worker secret; locally it comes from .env.local.
+  // Login and registration attempts per IP.
+  "ratelimits": [{ "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
   "workers_dev": true,
   "routes": [
     { "pattern": "pharmaxports.com", "custom_domain": true },

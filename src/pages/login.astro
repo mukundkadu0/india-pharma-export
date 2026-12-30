@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { currentUser, db, field, homeFor, passwordField, startSession, tooManyAttempts, type User } from '../lib/auth';
+import { PASSWORD_MAX, hashPassword, verifyPassword } from '../lib/password.js';
+
+export const prerender = false;
+
+const signedIn = await currentUser(Astro);
+if (signedIn) return Astro.redirect(homeFor(signedIn));
+
+let error = '';
+let email = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  email = field(form, 'email').toLowerCase();
+  const password = passwordField(form, 'password');
+  if (await tooManyAttempts(Astro.clientAddress)) {
+    Astro.response.status = 429;
+    error = 'Too many attempts. Wait a minute and try again.';
+  } else {
+    const [user] = (await db()`SELECT * FROM users WHERE email = ${email}`) as User[];
+    // Hash even for an unknown email, so response time does not reveal which emails exist.
+    const ok = password.length <= PASSWORD_MAX && (user ? await verifyPassword(password, user.password_hash) : (await hashPassword(password), false));
+    if (!user || !ok) error = 'Wrong email or password.';
+    else if (user.status === 'suspended') error = 'This account is suspended. Please contact us.';
+    else {
+      await startSession(Astro, user);
+      return Astro.redirect(homeFor(user));
+    }
+  }
+}
+---
+
+<BaseLayout title="Log in" description="Log in to your PharmaXports account." noindex hideMobileCta>
+  <section class="container-page py-12 max-w-md">
+    <h1 class="section-title">Log in</h1>
+    <p class="section-lead mt-2">For registered businesses and PharmaXports staff.</p>
+    {error && <p role="alert" class="mt-4 text-sm text-[color:var(--color-error)]">{error}</p>}
+    <form method="post" class="mt-6 space-y-4">
+      <label class="block"><span class="label">Email</span><input class="field" type="email" name="email" value={email} autocomplete="username" required /></label>
+      <label class="block"><span class="label">Password</span><input class="field" type="password" name="password" autocomplete="current-password" maxlength={PASSWORD_MAX} required /></label>
+      <button type="submit" class="btn btn-primary w-full">Log in</button>
+    </form>
+    <p class="mt-4 text-sm text-slate-600">No account? <a href="/register/" class="underline">Register your organisation</a>. Forgot your password? <a href="/contact/" class="underline">Contact us</a>.</p>
+  </section>
+</BaseLayout>

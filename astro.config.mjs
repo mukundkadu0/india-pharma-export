@@ -10,7 +10,7 @@ export default defineConfig({
   // Pages stay static; only routes marked `prerender = false` (the lead API)
   // run in the Cloudflare Worker (wrangler.jsonc).
   adapter: cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' }),
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !/\/(login|register|account|admin(\/leads)?)\/$/.test(page) })],
   vite: {
     plugins: [tailwindcss()],
   },

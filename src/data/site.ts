@@ -14,10 +14,6 @@ export const site = {
   phone: '+91 76663 99821',
   whatsapp: '+91 76663 99821',
   address: 'India', // CONFIGURE: registered business address
-  // Web3Forms (https://web3forms.com) — delivers form submissions to
-  // mukundkadu48@gmail.com (the account owner). No backend required.
-  formEndpoint: 'https://api.web3forms.com/submit',
-  formAccessKey: '0c8adcc9-f5ab-4a3e-a0bd-4ce039412480',
   social: {
     // CONFIGURE: add only real, live profile URLs. Leave empty to hide the icon.
     linkedin: '',
