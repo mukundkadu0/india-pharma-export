@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { ALLOWED_EXTENSIONS, MAX_ATTACHMENT_BYTES, extensionOf, safeFilename, verifyContent, type AllowedExt } from '../../lib/rfq-files';
+import { sendSesEmail } from '../../lib/ses';
 
 export const prerender = false;
 
@@ -8,7 +9,7 @@ export const prerender = false;
 //   - Validates and sanitises every field on the server; honeypot hits get a silent fake success.
 //   - Idempotent: the browser sends one key per submission; a retry returns the same reference
 //     without creating a second record or email.
-//   - Stores to Airtable and/or emails via Resend. 503 means NO channel is configured, so the
+//   - Stores to Airtable and/or emails via Amazon SES. 503 means NO channel is configured, so the
 //     browser can use its backup channel. 200 means a channel really accepted it.
 //   - Optional attachment (PDF/XLSX/XLS/CSV, max 4 MB) is verified by content and sent as an
 //     email attachment. Nothing is stored publicly; with no email channel, uploads are refused.
@@ -126,7 +127,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (lead.listUrl && !/^https:\/\/[^\s]+$/i.test(lead.listUrl)) return json({ error: 'The file link must start with https://' }, 400);
 
   const airtableOn = Boolean(env('AIRTABLE_TOKEN') && env('AIRTABLE_BASE') && env('AIRTABLE_TABLE'));
-  const emailOn = Boolean(env('RESEND_API_KEY') && env('FROM_EMAIL') && env('SALES_EMAIL'));
+  const emailOn = Boolean(env('SES_ACCESS_KEY_ID') && env('SES_SECRET_ACCESS_KEY') && env('FROM_EMAIL') && env('SALES_EMAIL'));
 
   // ---- Optional attachment: validated before anything is delivered ---------------------
   let attachment: { filename: string; content: string; size: number } | null = null;
@@ -227,28 +228,32 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   if (emailOn) {
-    const RESEND_KEY = env('RESEND_API_KEY');
     const text = `Reference: ${id}\nName: ${lead.name}\nCompany: ${lead.company}\nEmail: ${lead.email}\nPhone: ${lead.phone}\nCountry: ${lead.country}\nProduct: ${lead.product}\nQuantity: ${lead.quantity}\n${detail}\n\n${attribution}`;
-    const send = (to: string, subject: string, body: string, idemSuffix: string, files?: { filename: string; content: string }[]) =>
-      fetch(`${env('RESEND_API_BASE') || 'https://api.resend.com'}/emails`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `${id}-${idemSuffix}` },
-        signal: AbortSignal.timeout(12000),
-        body: JSON.stringify({ from: env('FROM_EMAIL'), to, subject: oneLine(subject), text: body, reply_to: lead.email, ...(files ? { attachments: files } : {}) }),
-      }).catch(() => null);
+    const send = (to: string, replyTo: string, subject: string, body: string, file?: { filename: string; content: string }) =>
+      sendSesEmail({
+        accessKeyId: env('SES_ACCESS_KEY_ID'),
+        secretAccessKey: env('SES_SECRET_ACCESS_KEY'),
+        from: env('FROM_EMAIL'),
+        apiBase: env('SES_API_BASE'),
+        to,
+        replyTo,
+        subject: oneLine(subject),
+        text: body,
+        attachment: file,
+      });
     const salesRes = await send(
       env('SALES_EMAIL'),
+      lead.email,
       `New ${lead.kind} enquiry ${id} - ${lead.product || lead.company || lead.name} - ${lead.country}`,
       text,
-      'sales',
-      attachment ? [{ filename: attachment.filename, content: attachment.content }] : undefined,
+      attachment ?? undefined,
     );
     if (salesRes?.ok) delivered = true;
-    else console.error('Resend error', salesRes?.status, await salesRes?.text().catch(() => ''));
+    else console.error('SES error', salesRes?.status, await salesRes?.text().catch(() => ''));
     // Acknowledgement to the sender is OFF unless SEND_ACK_EMAIL=true: it mails an address typed
     // by an anonymous visitor, which can be abused to send mail to third parties.
     if (delivered && env('SEND_ACK_EMAIL') === 'true') {
-      await send(lead.email, `We received your enquiry - ${id}`, `Hello ${lead.name},\n\nThank you for contacting PharmaXports. We have received your enquiry (reference ${id}) and our team will review it and reply by email. Pricing, availability and export eligibility are confirmed in writing before any commitment.\n\nPharmaXports${env('REPLY_TO_EMAIL') ? `\n${env('REPLY_TO_EMAIL')}` : ''}`, 'ack');
+      await send(lead.email, env('REPLY_TO_EMAIL') || env('SALES_EMAIL'), `We received your enquiry - ${id}`, `Hello ${lead.name},\n\nThank you for contacting PharmaXports. We have received your enquiry (reference ${id}) and our team will review it and reply by email. Pricing, availability and export eligibility are confirmed in writing before any commitment.\n\nPharmaXports${env('REPLY_TO_EMAIL') ? `\n${env('REPLY_TO_EMAIL')}` : ''}`);
     }
   }
 

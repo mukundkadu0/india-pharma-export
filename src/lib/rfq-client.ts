@@ -2,7 +2,7 @@
 // multi-product inquiry list, direct-order cart).
 //
 // Delivery order:
-//   1. POST /api/rfq  - server validates, de-duplicates, stores (Airtable) and emails (Resend).
+//   1. POST /api/rfq  - server validates, de-duplicates, stores (Airtable) and emails (Amazon SES).
 //   2. Only if the server is not configured (503) or has a server fault (5xx) and there is NO
 //      attachment, POST to the Web3Forms endpoint.
 // A form is only reported as sent when one of those channels explicitly accepted it.
