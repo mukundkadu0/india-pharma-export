@@ -1,8 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { currentUser, db, field, roleLabel, type User } from '../lib/auth';
-import { hashPassword, randomPassword } from '../lib/password.js';
-import { formatAddress } from '../lib/profile';
+import DashboardShell from '../../components/DashboardShell.astro';
+import StatusChip from '../../components/StatusChip.astro';
+import { currentUser, db, field, roleLabel, type User } from '../../lib/auth';
+import { hashPassword, randomPassword } from '../../lib/password.js';
+import { formatAddress } from '../../lib/profile';
 
 export const prerender = false;
 
@@ -18,7 +19,8 @@ if (Astro.request.method === 'POST') {
   // `role != 'admin'`: admin accounts are managed only by scripts/create-admin.mjs.
   if (action === 'approve' || action === 'suspend') {
     await db()`UPDATE users SET status = ${action === 'approve' ? 'active' : 'suspended'} WHERE id = ${id} AND role != 'admin'`;
-    return Astro.redirect('/admin/', 303);
+    // Return to where the button was pressed, keeping any search filters.
+    return Astro.redirect(field(form, 'back') === 'overview' ? '/admin/' : `/admin/accounts/${Astro.url.search}`, 303);
   }
   if (action === 'reset') {
     const password = randomPassword();
@@ -28,25 +30,31 @@ if (Astro.request.method === 'POST') {
   }
 }
 
-const users = (await db()`SELECT * FROM users WHERE role != 'admin' ORDER BY status != 'pending', created_at DESC`) as User[];
-const pending = users.filter((u) => u.status === 'pending').length;
+const q = Astro.url.searchParams.get('q')?.trim() ?? '';
+const status = Astro.url.searchParams.get('status') ?? '';
+const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
+const users = (await db()`SELECT * FROM users
+  WHERE role <> 'admin' AND (${status} = '' OR status = ${status})
+    AND (organisation ILIKE ${like} OR name ILIKE ${like} OR email ILIKE ${like})
+  ORDER BY status <> 'pending', created_at DESC LIMIT 500`) as User[];
 ---
 
-<BaseLayout title="Admin" description="Manage PharmaXports accounts." noindex hideMobileCta>
-  <section class="container-page py-12">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <h1 class="section-title">Accounts</h1>
-      <div class="flex gap-2">
-        <a href="/admin/leads/" class="btn btn-primary btn-sm">Leads</a>
-        <a href="/account/" class="btn btn-outline btn-sm">My account</a>
-        <form method="post" action="/logout/"><button type="submit" class="btn btn-ghost btn-sm">Log out</button></form>
-      </div>
-    </div>
-    <p class="section-lead mt-2">{users.length} registered, {pending} waiting for approval.</p>
+<DashboardShell user={admin} title="Accounts" subtitle="Approve, suspend and reset passwords.">
+    <form method="get" role="search" class="flex flex-wrap items-end gap-3">
+      <label class="block grow max-w-sm"><span class="label">Search</span><input class="field" type="search" name="q" value={q} placeholder="Organisation, name or email" /></label>
+      <label class="block"><span class="label">Status</span>
+        <select class="field" name="status">
+          <option value="">All</option>
+          {['pending', 'active', 'suspended'].map((s) => <option value={s} selected={s === status}>{s[0].toUpperCase() + s.slice(1)}</option>)}
+        </select>
+      </label>
+      <button type="submit" class="btn btn-outline">Filter</button>
+    </form>
+    <p class="mt-4 text-sm text-slate-600">{users.length} {users.length === 1 ? 'account' : 'accounts'}</p>
     {reset && <p role="status" class="card mt-4 p-4 text-sm break-words">Temporary password for {reset.email}: <code class="font-mono font-bold">{reset.password}</code>. It is shown only once.</p>}
 
     {users.length === 0 ? (
-      <p class="state-empty mt-6">No accounts yet.</p>
+      <p class="state-empty mt-6">{q || status ? 'No accounts match this search.' : 'No accounts yet. New registrations appear here.'}</p>
     ) : (
       <div class="card mt-6 overflow-x-auto">
         <table class="w-full text-sm text-left">
@@ -63,7 +71,7 @@ const pending = users.filter((u) => u.status === 'pending').length;
                 </td>
                 <td class="p-3">{u.name}<div class="text-slate-500">{u.email}</div><div class="text-slate-500">{u.phone}</div></td>
                 <td class="p-3">{roleLabel(u.role)}</td>
-                <td class="p-3 capitalize">{u.status}</td>
+                <td class="p-3"><StatusChip status={u.status} /></td>
                 <td class="p-3">
                   <form method="post" class="flex flex-wrap gap-2">
                     <input type="hidden" name="id" value={u.id} />
@@ -78,5 +86,4 @@ const pending = users.filter((u) => u.status === 'pending').length;
         </table>
       </div>
     )}
-  </section>
-</BaseLayout>
+</DashboardShell>

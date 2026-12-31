@@ -1,0 +1,83 @@
+---
+import DashboardShell from '../components/DashboardShell.astro';
+import StatusChip from '../components/StatusChip.astro';
+import { currentUser, db, roleLabel } from '../lib/auth';
+import { LEAD_STATUSES, formatDate, leadStatus, type Lead } from '../lib/leads';
+import { formatAddress } from '../lib/profile';
+
+export const prerender = false;
+
+const user = await currentUser(Astro);
+if (!user) return Astro.redirect('/login/');
+if (user.role === 'admin') return Astro.redirect('/admin/');
+
+const enquiries = (await db()`SELECT reference, kind, status, data, created_at FROM leads
+  WHERE user_id = ${user.id} ORDER BY created_at DESC LIMIT 100`) as Lead[];
+const open = enquiries.filter((e) => e.status === 'new' || e.status === 'contacted').length;
+const quoted = enquiries.filter((e) => e.status === 'quoted').length;
+const shipping = user.shipping_address
+  ? formatAddress(user.shipping_address, user.shipping_city, user.shipping_state, user.shipping_postal_code, user.shipping_country)
+  : formatAddress(user.address, user.city, user.state, user.postal_code, user.country);
+---
+
+<DashboardShell user={user} title={user.organisation} subtitle={`${user.name} · ${roleLabel(user.role)}`}>
+  {user.status === 'pending' && (
+    <p role="status" class="mb-6 rounded-xl border border-[color:var(--color-gold)] bg-amber-50 p-4 text-sm">Your account is waiting for approval. You can already browse products and request quotes.</p>
+  )}
+  <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] items-start">
+    <section class="card" aria-labelledby="enquiries-title">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 p-5 border-b border-slate-100">
+        <h2 id="enquiries-title" class="text-lg text-[color:var(--color-navy)]">My enquiries</h2>
+        {enquiries.length > 0 && <p class="text-sm text-slate-600 tabular-nums">{enquiries.length} sent · {open} awaiting a quote · {quoted} quoted</p>}
+      </div>
+      {enquiries.length === 0 ? (
+        <div class="p-8 text-center">
+          <p class="font-semibold text-[color:var(--color-navy)]">No enquiries yet</p>
+          <p class="mt-1 text-sm text-slate-600">Quote requests you send while logged in appear here with their status.</p>
+          <a href="/request-quote/" class="btn btn-primary mt-4">Request a quote</a>
+        </div>
+      ) : (
+        <ul class="divide-y divide-slate-100">
+          {enquiries.map((e) => (
+            <li class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <p class="font-semibold min-w-0 break-words line-clamp-3">{e.data.product || e.data.message || 'Enquiry'}</p>
+                <StatusChip status={e.status} label={leadStatus(e.status).buyerLabel} />
+              </div>
+              <p class="mt-1 text-sm text-slate-500">{[e.data.quantity, e.data.country, formatDate(e.created_at), e.reference].filter(Boolean).join(' · ')}</p>
+              <ol class="mt-3 grid grid-cols-4 gap-1 text-xs" aria-label="Progress">
+                {LEAD_STATUSES.map((step, i) => {
+                  const reached = i <= LEAD_STATUSES.findIndex((s) => s.value === e.status);
+                  return (
+                    <li aria-current={step.value === e.status ? 'step' : undefined} class:list={['border-t-4 pt-1', reached ? 'border-[color:var(--color-teal-dark)] text-[color:var(--color-navy)] font-semibold' : 'border-slate-200 text-slate-500']}>
+                      {step.buyerLabel}
+                    </li>
+                  );
+                })}
+              </ol>
+              {e.data.product && (
+                <a href={`/request-quote/?${new URLSearchParams({ product: e.data.product, quantity: e.data.quantity ?? '' })}`} class="mt-2 inline-flex items-center min-h-[44px] text-sm font-semibold text-[color:var(--color-teal-dark)] underline">Request again</a>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <div class="space-y-6">
+      <section class="card p-5" aria-labelledby="actions-title">
+        <h2 id="actions-title" class="text-base text-[color:var(--color-navy)]">Order supplies</h2>
+        <div class="mt-3 grid gap-2">
+          <a href="/request-quote/" class="btn btn-primary">Request a quote</a>
+          <a href="/products/" class="btn btn-outline">Browse products</a>
+          <a href="/inquiry/" class="btn btn-ghost">My quote list</a>
+        </div>
+      </section>
+      <section class="card p-5 text-sm" aria-labelledby="delivery-title">
+        <h2 id="delivery-title" class="text-base text-[color:var(--color-navy)]">Delivery address</h2>
+        <p class="mt-2 text-slate-600 break-words">{shipping || 'Not given yet.'}</p>
+        <a href="/account/" class="mt-3 inline-block font-semibold text-[color:var(--color-teal-dark)] underline">Edit profile</a>
+      </section>
+    </div>
+  </div>
+</DashboardShell>

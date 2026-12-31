@@ -235,6 +235,7 @@ const id = (s: string) => `${idp}-${s}`;
 
 <script>
   import { submitEnquiry, trackRfqStart, trackRfqSubmit, type EnquiryKind } from '../lib/rfq-client';
+  import { fillFromAccount } from '../lib/signed-in';
 
   // Every form on the page is initialised the same way, so the page form and the bulk modal cannot drift apart.
   document.querySelectorAll<HTMLFormElement>('form[data-rfq-form]').forEach(initRfqForm);
@@ -269,6 +270,7 @@ const id = (s: string) => `${idp}-${s}`;
       const buyerSel = el<HTMLSelectElement>('buyer-type');
       const wantBuyer = params.get('buyer');
       if (buyerSel && wantBuyer) { const o = Array.from(buyerSel.options).find((x) => x.value === wantBuyer); if (o) buyerSel.value = o.value; }
+      fillFromAccount(form); // after the URL values, which take priority
     }
 
     // ---- the quote list (multi-product): offered in step 1 whenever it has items
@@ -332,7 +334,8 @@ const id = (s: string) => `${idp}-${s}`;
       if (submitBtn) submitBtn.disabled = false;
       sending = false;
       setIf('product', detail.product || '');
-      setIf('country', hasChosenCountry());
+      // the account's country wins over the one picked in the site switcher
+      fillFromAccount(form).then(() => setIf('country', hasChosenCountry()));
       refreshRfqList();
       if (fieldsets.length) showStep(1, false);
       const first = el<HTMLElement>(detail.product ? 'quantity' : 'product');

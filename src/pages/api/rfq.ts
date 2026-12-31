@@ -1,11 +1,13 @@
 import type { APIRoute } from 'astro';
 import { ALLOWED_EXTENSIONS, MAX_ATTACHMENT_BYTES, extensionOf, safeFilename, verifyContent, type AllowedExt } from '../../lib/rfq-files';
-import { db } from '../../lib/auth';
+import { currentUser, db } from '../../lib/auth';
+import { notifyStaff } from '../../lib/notify';
 
 export const prerender = false;
 
 // Server-side intake for buyer RFQs, manufacturer partnerships and general enquiries.
-// Leads are stored in Neon (read at /admin/leads/) and sent nowhere else: no email, no third party.
+// Leads are stored in Neon (read at /admin/leads/) and sent nowhere else. Staff get a notice
+// email with no customer details in it.
 //   - Validates and sanitises every field on the server; honeypot hits get a silent fake success.
 //   - Idempotent: the browser sends one key per submission; a retry returns the same reference
 //     without creating a second record.
@@ -56,7 +58,7 @@ const PHONE_RE = /^[+0-9()\s-]{7,20}$/;
 
 export const GET: APIRoute = () => json({ error: 'Method not allowed' }, 405);
 
-export const POST: APIRoute = async ({ request, clientAddress }) => {
+export const POST: APIRoute = async ({ request, clientAddress, session }) => {
   const ip = clientAddress ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
   if (rateLimited(ip)) return json({ error: 'Too many requests' }, 429);
 
@@ -136,8 +138,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const supplied = clean(form.get('idempotency_key'));
   const id = KEY_RE.test(supplied) ? supplied : reference();
   const { kind: _, ...data } = lead;
-  await db()`INSERT INTO leads (reference, kind, data, attachment_name, attachment)
-    VALUES (${id}, ${kind}, ${JSON.stringify(data)}, ${attachment?.filename ?? null}, decode(${attachment?.content ?? null}, 'base64'))
-    ON CONFLICT (reference) DO NOTHING`;
+  // Signed-in senders see this enquiry on their dashboard.
+  const user = await currentUser({ session, response: { headers: new Headers() } });
+  const inserted = await db()`INSERT INTO leads (reference, kind, data, attachment_name, attachment, user_id)
+    VALUES (${id}, ${kind}, ${JSON.stringify(data)}, ${attachment?.filename ?? null}, decode(${attachment?.content ?? null}, 'base64'), ${user?.id ?? null})
+    ON CONFLICT (reference) DO NOTHING RETURNING id`;
+  if (inserted.length) notifyStaff('lead');
   return json({ ok: true, reference: id });
 };

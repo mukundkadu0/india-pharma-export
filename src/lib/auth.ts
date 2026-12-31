@@ -68,4 +68,4 @@ export async function currentUser(Astro: Pick<AstroGlobal, 'session'> & { respon
 
 }
 
-export const homeFor = (user: Pick<User, 'role'>) => (user.role === 'admin' ? '/admin/' : '/account/');
+export const homeFor = (user: Pick<User, 'role'>) => (user.role === 'admin' ? '/admin/' : '/dashboard/');

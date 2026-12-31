@@ -1,0 +1,110 @@
+---
+import DashboardShell from '../../components/DashboardShell.astro';
+import StatusChip from '../../components/StatusChip.astro';
+import { currentUser, db, roleLabel, type User } from '../../lib/auth';
+import { formatDate, leadStatus, type Lead } from '../../lib/leads';
+
+export const prerender = false;
+
+const admin = await currentUser(Astro);
+if (!admin) return Astro.redirect('/login/');
+if (admin.role !== 'admin') return new Response('Forbidden', { status: 403 });
+
+const sql = db();
+const [[totals], pending, leads, types] = (await Promise.all([
+  sql`SELECT
+    (SELECT count(*) FROM leads WHERE status = 'new')::int AS new_leads,
+    (SELECT count(*) FROM leads WHERE created_at > now() - interval '7 days')::int AS week_leads,
+    (SELECT count(*) FROM users WHERE role <> 'admin' AND status = 'pending')::int AS pending,
+    (SELECT count(*) FROM users WHERE role <> 'admin' AND status = 'active')::int AS active`,
+  sql`SELECT * FROM users WHERE role <> 'admin' AND status = 'pending' ORDER BY created_at DESC LIMIT 5`,
+  sql`SELECT reference, status, data, created_at FROM leads ORDER BY created_at DESC LIMIT 5`,
+  sql`SELECT role, count(*)::int AS total FROM users WHERE role <> 'admin' GROUP BY role ORDER BY total DESC`,
+])) as [Record<'new_leads' | 'week_leads' | 'pending' | 'active', number>[], User[], Lead[], { role: User['role']; total: number }[]];
+
+const summary = [
+  ['New leads', totals.new_leads, '/admin/leads/?status=new'],
+  ['Leads in the last 7 days', totals.week_leads, '/admin/leads/'],
+  ['Accounts to approve', totals.pending, '/admin/accounts/?status=pending'],
+  ['Active accounts', totals.active, '/admin/accounts/?status=active'],
+] as const;
+---
+
+<DashboardShell user={admin} title="Admin dashboard" subtitle="Enquiries and accounts at a glance.">
+  <ul class="card grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden bg-slate-200">
+    {summary.map(([label, value, href]) => (
+      <li class="bg-white">
+        <a href={href} class="block h-full p-5 hover:bg-slate-50">
+          <span class="block text-sm text-slate-600">{label}</span>
+          <span class="block mt-1 text-2xl font-bold tabular-nums text-[color:var(--color-navy)]">{value}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
+    <section class="card" aria-labelledby="leads-title">
+      <div class="flex items-center justify-between gap-3 p-5 border-b border-slate-100">
+        <h2 id="leads-title" class="text-lg text-[color:var(--color-navy)]">Latest leads</h2>
+        <a href="/admin/leads/" class="text-sm font-semibold text-[color:var(--color-teal-dark)] underline">All leads</a>
+      </div>
+      {leads.length === 0 ? (
+        <p class="p-8 text-center text-sm text-slate-600">No enquiries yet. Submissions from the quote and contact forms appear here.</p>
+      ) : (
+        <ul class="divide-y divide-slate-100">
+          {leads.map((lead) => (
+            <li>
+              <a href={`/admin/leads/#${lead.reference}`} class="flex items-start justify-between gap-3 p-5 hover:bg-slate-50">
+                <span class="min-w-0">
+                  <span class="block font-semibold break-words">{[lead.data.name, lead.data.company].filter(Boolean).join(' · ')}</span>
+                  <span class="block text-sm text-slate-600 line-clamp-2">{lead.data.product || lead.data.message}</span>
+                  <span class="block text-xs text-slate-500">{formatDate(lead.created_at)}</span>
+                </span>
+                <StatusChip status={lead.status} label={leadStatus(lead.status).label} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <div class="space-y-6">
+      <section class="card" aria-labelledby="pending-title">
+        <div class="flex items-center justify-between gap-3 p-5 border-b border-slate-100">
+          <h2 id="pending-title" class="text-lg text-[color:var(--color-navy)]">Waiting for approval</h2>
+          <a href="/admin/accounts/" class="text-sm font-semibold text-[color:var(--color-teal-dark)] underline">All accounts</a>
+        </div>
+        {pending.length === 0 ? (
+          <p class="p-8 text-center text-sm text-slate-600">No accounts are waiting.</p>
+        ) : (
+          <ul class="divide-y divide-slate-100">
+            {pending.map((u) => (
+              <li class="flex flex-wrap items-center justify-between gap-3 p-5">
+                <div class="min-w-0 text-sm">
+                  <p class="font-semibold break-words">{u.organisation}</p>
+                  <p class="text-slate-500 break-words">{roleLabel(u.role)} · {u.country}</p>
+                  <p class="text-slate-500 break-all">{u.email}</p>
+                </div>
+                <form method="post" action="/admin/accounts/">
+                  <input type="hidden" name="id" value={u.id} />
+                  <input type="hidden" name="back" value="overview" />
+                  <button class="btn btn-primary btn-sm" name="action" value="approve">Approve</button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      {types.length > 0 && (
+        <section class="card p-5" aria-labelledby="types-title">
+          <h2 id="types-title" class="text-base text-[color:var(--color-navy)]">Accounts by type</h2>
+          <dl class="mt-3 space-y-2 text-sm">
+            {types.map((t) => (
+              <div class="flex justify-between gap-3"><dt>{roleLabel(t.role)}</dt><dd class="font-semibold tabular-nums">{t.total}</dd></div>
+            ))}
+          </dl>
+        </section>
+      )}
+    </div>
+  </div>
+</DashboardShell>

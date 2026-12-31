@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { currentUser, db, field, homeFor, passwordField, startSession, tooManyAttempts, type User } from '../lib/auth';
 import { PASSWORD_MAX, hashPassword, verifyPassword } from '../lib/password.js';
+import { SIGNED_IN_COOKIE } from '../lib/signed-in';
 
 export const prerender = false;
 
 const signedIn = await currentUser(Astro);
 if (signedIn) return Astro.redirect(homeFor(signedIn));
+// An expired session must not leave the header saying "Dashboard".
+if (Astro.cookies.has(SIGNED_IN_COOKIE)) Astro.cookies.delete(SIGNED_IN_COOKIE, { path: '/' });
 
 let error = '';
 let email = '';

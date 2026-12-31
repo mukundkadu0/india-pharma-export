@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProfileFields from '../components/ProfileFields.astro';
 import { ACCOUNT_TYPES, currentUser, db, field, homeFor, passwordField, startSession, tooManyAttempts } from '../lib/auth';
 import { PASSWORD_MAX, PASSWORD_MIN, hashPassword } from '../lib/password.js';
+import { notifyStaff } from '../lib/notify';
 import { PROFILE_KEYS, profileError, profileFrom, readProfile } from '../lib/profile';
 
 export const prerender = false;
@@ -36,8 +37,9 @@ if (Astro.request.method === 'POST') {
     )) as { id: number; session_version: number }[];
     if (!user) error = 'An account with this email already exists.';
     else {
+      notifyStaff('account');
       await startSession(Astro, user);
-      return Astro.redirect('/account/');
+      return Astro.redirect('/dashboard/');
     }
   }
 }

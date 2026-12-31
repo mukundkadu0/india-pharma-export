@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
+import CountrySelect from '../components/CountrySelect.astro';
 import { site } from '../data/site';
 import { buyerTypes } from '../data/taxonomy';
 
@@ -43,7 +44,7 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
           </div>
           <div>
             <label for="iq-country" class="label">Country *</label>
-            <input id="iq-country" name="country" type="text" required class="field" />
+            <CountrySelect id="iq-country" required />
           </div>
           <div>
             <label for="iq-contact" class="label">Contact Name *</label>
@@ -100,6 +101,7 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
 
 <script>
   import { submitEnquiry, trackRfqSubmit } from '../lib/rfq-client';
+  import { fillFromAccount } from '../lib/signed-in';
   const STORAGE_KEY = 'ipe-inquiry-list';
   type InquiryItem = { id: string; name: string; meta?: string };
 
@@ -132,6 +134,7 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
       clearBtn.classList.add('hidden');
       return;
     }
+    const typed = new Map(Array.from(itemsEl.querySelectorAll<HTMLInputElement>('.qty-input'), (q) => [q.dataset.id, q.value]));
     emptyEl.classList.add('hidden');
     clearBtn.classList.remove('hidden');
     itemsEl.innerHTML = list
@@ -141,7 +144,7 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
         <div class="min-w-0">
           <p class="text-sm font-medium text-[color:var(--color-ink)] truncate">${item.name}</p>
           <label class="text-xs text-slate-500" for="qty-${i}">Estimated quantity</label>
-          <input id="qty-${i}" data-idx="${i}" class="qty-input mt-1 block w-40 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" placeholder="e.g. 20 packs" />
+          <input id="qty-${i}" data-id="${item.id}" class="qty-input mt-1 block w-40 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" placeholder="e.g. 20 packs" />
         </div>
         <button type="button" data-remove="${item.id}" aria-label="Remove ${item.name}" class="shrink-0 text-slate-500 hover:text-[color:var(--color-error)]">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-5 h-5"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
@@ -149,6 +152,8 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
       </div>`
       )
       .join('');
+
+    itemsEl.querySelectorAll<HTMLInputElement>('.qty-input').forEach((q) => (q.value = typed.get(q.dataset.id) ?? ''));
 
     itemsEl.querySelectorAll('[data-remove]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -163,6 +168,7 @@ const incoterms = ['FOB', 'CIF', 'CFR', 'EXW', 'DAP', 'Not sure yet'];
 
   const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
   const status = document.getElementById('iq-status');
+  if (form) fillFromAccount(form);
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();

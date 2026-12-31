@@ -4,6 +4,8 @@ import LanguageSwitcher from './LanguageSwitcher.astro';
 
 const path = Astro.url.pathname;
 const starts = (p: string) => path.startsWith(p);
+// These pages render only for a signed-in visitor; static pages cannot know.
+const signedIn = ['/dashboard', '/account', '/admin'].some(starts);
 
 const nav = [
   { label: 'Products', href: '/products/' },
@@ -37,7 +39,7 @@ const navLink = (active: boolean) =>
         <span id="inquiry-badge" hidden class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-[color:var(--color-teal-dark)] text-white text-[10px] font-bold">0</span>
       </a>
       <LanguageSwitcher />
-      <a href="/login/" class={`${navLink(starts('/login') || starts('/account') || starts('/admin'))} hidden lg:inline-flex`}>Log in</a>
+      <a href="/login/" class={`${navLink(signedIn || starts('/login'))} hidden lg:inline-flex`} data-account-link>{signedIn ? 'Dashboard' : 'Log in'}</a>
       <a href="/request-quote/" class="btn btn-primary btn-sm hidden sm:inline-flex ml-1">Get a quote</a>
       <button type="button" id="mobile-menu-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden grid place-items-center w-11 h-11 rounded-full text-slate-700 hover:bg-slate-100">
         <Icon name="menu" class="w-6 h-6" />
@@ -63,7 +65,7 @@ const navLink = (active: boolean) =>
         <a href={item.href} class="flex items-center min-h-[52px] text-lg font-semibold text-[color:var(--color-navy)] border-b border-slate-100" aria-current={item.active ? 'page' : undefined}>{item.label}</a>
       ))}
       <a href="/inquiry/" class="flex items-center min-h-[48px] text-sm text-slate-700">My quote list</a>
-      <a href="/login/" class="flex items-center min-h-[48px] text-sm text-slate-700">Log in or register</a>
+      <a href="/login/" class="flex items-center min-h-[48px] text-sm text-slate-700" data-account-link>{signedIn ? 'Dashboard' : 'Log in or register'}</a>
       <a href="/request-quote/" class="btn btn-primary w-full mt-3">Request a Quote</a>
     </div>
   </div>
@@ -84,6 +86,11 @@ const navLink = (active: boolean) =>
 </div>
 
 <script>
+  import { isSignedIn } from '../lib/signed-in';
+
+  // Static pages are built signed-out; correct the account links in the browser.
+  if (isSignedIn()) document.querySelectorAll('[data-account-link]').forEach((a) => (a.textContent = 'Dashboard'));
+
   // ---- mobile drawer
   const drawer = document.getElementById('mobile-menu');
   const drawerBtn = document.getElementById('mobile-menu-trigger');

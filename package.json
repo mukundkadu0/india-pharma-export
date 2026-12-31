@@ -21,6 +21,7 @@
     "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.2",
+    "aws4fetch": "^1.0.20",
     "fuse.js": "^7.5.0",
     "tailwindcss": "^4.3.3"
   },

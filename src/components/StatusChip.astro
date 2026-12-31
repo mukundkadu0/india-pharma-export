@@ -1,0 +1,19 @@
+---
+// Account and enquiry states. The text carries the meaning; colour only supports it.
+interface Props {
+  status: string;
+  label?: string;
+}
+const { status, label = status } = Astro.props;
+const tones: Record<string, string> = {
+  new: 'border-[color:var(--color-gold)] bg-amber-50 text-[color:var(--color-gold-dark)]',
+  pending: 'border-[color:var(--color-gold)] bg-amber-50 text-[color:var(--color-gold-dark)]',
+  contacted: 'border-[color:var(--color-teal)] bg-[color:var(--color-blue-light)] text-[color:var(--color-navy)]',
+  quoted: 'border-emerald-300 bg-emerald-50 text-[color:var(--color-success)]',
+  active: 'border-emerald-300 bg-emerald-50 text-[color:var(--color-success)]',
+  closed: 'border-slate-300 bg-slate-100 text-slate-600',
+  suspended: 'border-red-300 bg-red-50 text-[color:var(--color-error)]',
+};
+---
+
+<span class:list={['inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize', tones[status]]}>{label}</span>

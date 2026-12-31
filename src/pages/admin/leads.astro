@@ -1,6 +1,8 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { currentUser, db } from '../../lib/auth';
+import DashboardShell from '../../components/DashboardShell.astro';
+import StatusChip from '../../components/StatusChip.astro';
+import { currentUser, db, field } from '../../lib/auth';
+import { LEAD_STATUSES, formatDate, leadStatus, type Lead } from '../../lib/leads';
 
 export const prerender = false;
 
@@ -8,37 +10,82 @@ const admin = await currentUser(Astro);
 if (!admin) return Astro.redirect('/login/');
 if (admin.role !== 'admin') return new Response('Forbidden', { status: 403 });
 
-const leads = (await db()`SELECT reference, kind, data, attachment_name, created_at FROM leads ORDER BY created_at DESC LIMIT 200`) as {
-  reference: string;
-  kind: string;
-  data: Record<string, string>;
-  attachment_name: string | null;
-  created_at: Date;
-}[];
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const reference = field(form, 'reference');
+  const next = LEAD_STATUSES.find((s) => s.value === field(form, 'status'));
+  if (next) await db()`UPDATE leads SET status = ${next.value} WHERE reference = ${reference}`;
+  return Astro.redirect(`/admin/leads/${Astro.url.search}#${encodeURIComponent(reference)}`, 303);
+}
+
+const status = Astro.url.searchParams.get('status') ?? '';
+const q = Astro.url.searchParams.get('q')?.trim() ?? '';
+const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
+const leads = (await db()`SELECT reference, kind, status, data, attachment_name, created_at FROM leads
+  WHERE (${status} = '' OR status = ${status}) AND (reference ILIKE ${like} OR data::text ILIKE ${like})
+  ORDER BY created_at DESC LIMIT 200`) as Lead[];
 // "targetPrice" -> "Target price"
 const label = (key: string) => key.replace(/([A-Z])/g, ' $1').toLowerCase().replace(/^./, (c) => c.toUpperCase());
-const when = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
+const filterHref = (value: string) => {
+  const params = new URLSearchParams({ ...(value && { status: value }), ...(q && { q }) });
+  return params.size ? `?${params}` : '/admin/leads/';
+};
+const mailto = (lead: Lead) => `mailto:${encodeURIComponent(lead.data.email).replace('%40', '@')}?subject=${encodeURIComponent(`Your PharmaXports enquiry ${lead.reference}`)}`;
+const digits = (phone = '') => phone.replace(/\D/g, '');
 ---
 
-<BaseLayout title="Leads" description="Website enquiries." noindex hideMobileCta>
-  <section class="container-page py-12 max-w-4xl">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <h1 class="section-title">Leads</h1>
-      <a href="/admin/" class="btn btn-outline btn-sm">Accounts</a>
-    </div>
-    <p class="section-lead mt-2">The latest {leads.length} enquiries. They are not emailed, so check this page for new ones.</p>
-    {leads.length === 0 && <p class="state-empty mt-6">No enquiries yet.</p>}
+<DashboardShell user={admin} title="Leads" subtitle="Reply to enquiries and keep their status up to date.">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <form method="get" role="search" class="flex flex-wrap items-end gap-3 grow">
+      {status && <input type="hidden" name="status" value={status} />}
+      <label class="block grow max-w-sm"><span class="label">Search</span><input class="field" type="search" name="q" value={q} placeholder="Name, company, product or reference" /></label>
+      <button type="submit" class="btn btn-outline">Search</button>
+    </form>
+    <a href="/admin/export.csv" class="btn btn-ghost">Download all as CSV</a>
+  </div>
+  <nav aria-label="Filter by status" class="mt-4 flex flex-wrap gap-2">
+    {[{ value: '', label: 'All' }, ...LEAD_STATUSES].map((s) => (
+      <a href={filterHref(s.value)} aria-current={status === s.value ? 'true' : undefined} class:list={['chip px-4', status === s.value && '!bg-[color:var(--color-navy)] !text-white !border-[color:var(--color-navy)]']}>{s.label}</a>
+    ))}
+  </nav>
+  {leads.length === 0 && <p class="state-empty mt-6">{status || q ? 'No leads match.' : 'No enquiries yet. Submissions from the quote and contact forms appear here.'}</p>}
+  <div class="max-w-4xl">
     {leads.map((lead) => (
-      <article class="card mt-4 p-5 text-sm">
-        <h2 class="text-base">{lead.data.name} {lead.data.company && `· ${lead.data.company}`}</h2>
-        <p class="text-slate-500">{lead.reference} · {lead.kind} · {when.format(new Date(lead.created_at))}</p>
-        <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-          {Object.entries(lead.data).filter(([, value]) => value).map(([key, value]) => (
-            <><dt class="font-semibold">{label(key)}</dt><dd class="break-words whitespace-pre-wrap min-w-0">{value}</dd></>
-          ))}
-        </dl>
-        {lead.attachment_name && <a href={`/admin/attachment/?ref=${lead.reference}`} class="btn btn-outline btn-sm mt-3">Download {lead.attachment_name}</a>}
+      <article id={lead.reference} class="card mt-4 p-5 text-sm scroll-mt-24">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-base break-words">{[lead.data.name, lead.data.company].filter(Boolean).join(' · ')}</h2>
+            <p class="text-slate-500">{[lead.data.country, formatDate(lead.created_at), lead.reference].filter(Boolean).join(' · ')}</p>
+          </div>
+          <StatusChip status={lead.status} label={leadStatus(lead.status).label} />
+        </div>
+        <p class="mt-3 break-words whitespace-pre-wrap line-clamp-3">{lead.data.product || lead.data.message}</p>
+        {lead.data.quantity && <p class="text-slate-600">Quantity: {lead.data.quantity}</p>}
+
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a href={mailto(lead)} class="btn btn-primary btn-sm">Reply by email</a>
+          {digits(lead.data.phone) && <a href={`https://wa.me/${digits(lead.data.phone)}`} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WhatsApp</a>}
+          {lead.data.phone && <a href={`tel:${lead.data.phone.replace(/[^+\d]/g, '')}`} class="btn btn-ghost btn-sm">Call</a>}
+          {lead.attachment_name && <a href={`/admin/attachment/?ref=${lead.reference}`} class="btn btn-ghost btn-sm break-all">Download {lead.attachment_name}</a>}
+        </div>
+
+        <details class="mt-3">
+          <summary class="cursor-pointer min-h-[44px] flex items-center font-semibold text-[color:var(--color-teal-dark)]">All details</summary>
+          <dl class="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+            {Object.entries(lead.data).filter(([key, value]) => value && key !== 'enquiryDate').map(([key, value]) => (
+              <><dt class="font-semibold">{label(key)}</dt><dd class="break-words whitespace-pre-wrap min-w-0">{value}</dd></>
+            ))}
+          </dl>
+        </details>
+
+        <form method="post" class="mt-3 flex items-end gap-2 border-t border-slate-100 pt-3">
+          <input type="hidden" name="reference" value={lead.reference} />
+          <label class="block"><span class="label">Status</span>
+            <select class="field" name="status">{LEAD_STATUSES.map((s) => <option value={s.value} selected={s.value === lead.status}>{s.label}</option>)}</select>
+          </label>
+          <button type="submit" class="btn btn-outline">Save</button>
+        </form>
       </article>
     ))}
-  </section>
-</BaseLayout>
+  </div>
+</DashboardShell>
